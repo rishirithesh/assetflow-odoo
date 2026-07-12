@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html class="light dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AssetFlow - Asset Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-container-low": "#1b1b1f", "on-tertiary-fixed-variant": "#6c391f", "on-tertiary-container": "#b87758", "on-tertiary": "#51230b", "error-container": "#93000a", "tertiary-fixed": "#ffdbcc", surface: "#131317", "surface-container-lowest": "#0d0e11", "outline-variant": "#45464f", "surface-container": "#1f1f23", "surface-bright": "#39393d", "primary-fixed-dim": "#b6c4fd", "on-primary-container": "#7785ba", "on-error": "#690005", "on-primary": "#1f2e5d", "secondary-fixed-dim": "#c1c5de", "on-tertiary-fixed": "#351000", background: "#131317", "on-background": "#e4e2e6", "on-secondary-fixed-variant": "#41465a", "surface-container-highest": "#343438", "surface-tint": "#b6c4fd", "inverse-primary": "#4e5c8e", error: "#ffb4ab", "primary-fixed": "#dce1ff", "on-secondary": "#2b3043", primary: "#b6c4fd", "on-surface": "#e4e2e6", "tertiary-container": "#3b1300", "surface-variant": "#343438", secondary: "#c1c5de", "tertiary-fixed-dim": "#ffb693", "on-secondary-fixed": "#161b2d", "on-surface-variant": "#c6c6d0", "surface-dim": "#131317", "secondary-container": "#43485d", "on-secondary-container": "#b3b7d0", outline: "#8f909a", "primary-container": "#0b1c4b", tertiary: "#ffb693", "on-primary-fixed": "#061847", "on-primary-fixed-variant": "#364475", "secondary-fixed": "#dde1fb", "on-error-container": "#ffdad6", "inverse-on-surface": "#303034", "inverse-surface": "#e4e2e6", "surface-container-high": "#292a2d"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {"max-container": "1440px", xs: "4px", sm: "8px", md: "16px", "sidebar-width": "260px", lg: "24px", xl: "32px", gutter: "16px", base: "4px"}, fontFamily: {"headline-lg": ["Inter"], "body-md": ["Inter"], "headline-sm": ["Inter"], "headline-md": ["Inter"], "body-sm": ["Inter"], "label-md": ["Inter"], "body-lg": ["Inter"], "label-sm": ["Inter"], "data-tabular": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"headline-lg": ["30px", {lineHeight: "38px", letterSpacing: "-0.02em", fontWeight: "600"}], "body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}], "headline-sm": ["20px", {lineHeight: "28px", fontWeight: "600"}], "headline-md": ["24px", {lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-sm": ["13px", {lineHeight: "18px", fontWeight: "400"}], "label-md": ["12px", {lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600"}], "body-lg": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-sm": ["11px", {lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "700"}], "data-tabular": ["14px", {lineHeight: "20px", fontWeight: "450"}]}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .sidebar-active {
+            scale: 0.98;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .status-available { background-color: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .status-allocated { background-color: rgba(37, 99, 235, 0.1); color: #2563eb; }
+        .status-maintenance { background-color: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+        .status-lost { background-color: rgba(220, 38, 38, 0.1); color: #dc2626; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- SideNavBar Component -->
+<aside class="flex flex-col h-screen w-sidebar-width border-r border-outline-variant dark:border-outline bg-primary-container shrink-0 z-50">
+<div class="p-lg flex items-center gap-md">
+<div class="w-10 h-10 bg-on-primary-fixed-variant rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm font-extrabold text-white">AssetFlow</h1>
+<p class="text-label-sm font-label-sm text-on-primary-container opacity-80 uppercase tracking-widest">Enterprise Asset</p>
+</div>
+</div>
+<nav class="flex-1 px-md py-lg space-y-xs overflow-y-auto">
+<!-- Dashboard -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-white">dashboard</span>
+<span class="text-label-md font-label-md text-on-primary-container group-hover:text-white">Dashboard</span>
+</a>
+<!-- Org Setup -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-white">settings</span>
+<span class="text-label-md font-label-md text-on-primary-container group-hover:text-white">Org Setup</span>
+</a>
+<!-- Asset Directory (ACTIVE) -->
+<a class="flex items-center gap-md bg-secondary text-on-secondary font-bold px-md py-sm rounded-lg sidebar-active" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-label-md font-label-md">Asset Directory</span>
+</a>
+<!-- Allocation -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-white">handshake</span>
+<span class="text-label-md font-label-md text-on-primary-container group-hover:text-white">Allocation</span>
+</a>
+<!-- Bookings -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-white">calendar_month</span>
+<span class="text-label-md font-label-md text-on-primary-container group-hover:text-white">Bookings</span>
+</a>
+<!-- Maintenance -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-white">build</span>
+<span class="text-label-md font-label-md text-on-primary-container group-hover:text-white">Maintenance</span>
+</a>
+<!-- Audits -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-white">fact_check</span>
+<span class="text-label-md font-label-md text-on-primary-container group-hover:text-white">Audits</span>
+</a>
+<!-- Reports -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-white">analytics</span>
+<span class="text-label-md font-label-md text-on-primary-container group-hover:text-white">Reports</span>
+</a>
+<!-- Activity -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-white">history</span>
+<span class="text-label-md font-label-md text-on-primary-container group-hover:text-white">Activity</span>
+</a>
+</nav>
+<div class="p-lg mt-auto border-t border-on-primary-fixed-variant/20">
+<div class="flex items-center gap-md">
+<img class="w-10 h-10 rounded-full border-2 border-secondary object-cover" data-alt="A professional headshot of a corporate asset administrator, middle-aged with a confident expression, wearing a navy blue blazer. The background is a blurred high-end corporate office setting with warm architectural lighting. The overall mood is authoritative, reliable, and modern, matching the enterprise UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOTVjhYmniF7Qfg_lUuWEUX0si4B0VMPl6sCKZvm1Qek9XWmQ4Ohi_pIKMJCKUwD0DMNX2fMTPwBnLq4RTwnMSc8glmgL0vfacggHSHArzt8XEX8Mt7BLQ7YurPsTPog4vPAfYqnPbWEdjJFZnSpZJ-fsxrAHfXTXoCqcs2Gwq6e8lWvozQYoXlwRBK1mCune2skjOgeBQtCi7yYNnK4LJ8gkzxjqtRbWiaYghHFMICHsCLq9nZMWDis5Dhb-eshZeq22ZrF-tR1eI"/>
+<div class="overflow-hidden">
+<p class="text-label-md font-label-md text-white truncate">Marcus Vane</p>
+<p class="text-[10px] text-on-primary-container opacity-60 truncate">Enterprise Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 bg-background relative">
+<!-- TopNavBar Component -->
+<header class="flex justify-between items-center h-16 w-full px-lg sticky top-0 z-40 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-lg flex-1">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-md py-2 text-body-sm focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="Global search assets..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<button class="flex items-center gap-sm px-md py-2 bg-primary text-white rounded-lg hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">shield_person</span>
+<span class="text-label-md font-label-md">Asset Admin</span>
+</button>
+</div>
+</header>
+<!-- Page Content Scrollable -->
+<div class="flex-1 overflow-y-auto p-lg space-y-lg">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface">Asset Directory</h2>
+<p class="text-body-sm text-on-surface-variant">Manage and track your institution's physical and digital inventory.</p>
+</div>
+<button class="flex items-center justify-center gap-md bg-primary text-on-primary px-xl py-md rounded-lg font-bold shadow-md hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+                        Register New Asset
+                    </button>
+</div>
+<!-- Bento Filters Section -->
+<section class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-7 gap-sm bg-white p-sm rounded-xl border border-outline-variant shadow-sm">
+<div class="space-y-1 md:col-span-1">
+<label class="text-[10px] font-bold text-outline uppercase ml-1">Asset Tag</label>
+<input class="w-full text-body-sm border-outline-variant rounded-lg p-2 focus:ring-1 focus:ring-primary" placeholder="e.g. AF-001" type="text"/>
+</div>
+<div class="space-y-1 md:col-span-1">
+<label class="text-[10px] font-bold text-outline uppercase ml-1">Serial/QR</label>
+<input class="w-full text-body-sm border-outline-variant rounded-lg p-2 focus:ring-1 focus:ring-primary" placeholder="Scan or type..." type="text"/>
+</div>
+<div class="space-y-1 md:col-span-1">
+<label class="text-[10px] font-bold text-outline uppercase ml-1">Category</label>
+<select class="w-full text-body-sm border-outline-variant rounded-lg p-2 focus:ring-1 focus:ring-primary">
+<option>All Categories</option>
+<option>Hardware</option>
+<option>Furniture</option>
+<option>Software</option>
+<option>Vehicles</option>
+</select>
+</div>
+<div class="space-y-1 md:col-span-1">
+<label class="text-[10px] font-bold text-outline uppercase ml-1">Status</label>
+<select class="w-full text-body-sm border-outline-variant rounded-lg p-2 focus:ring-1 focus:ring-primary">
+<option>All Statuses</option>
+<option>Available</option>
+<option>Allocated</option>
+<option>Maintenance</option>
+<option>Lost</option>
+</select>
+</div>
+<div class="space-y-1 md:col-span-1">
+<label class="text-[10px] font-bold text-outline uppercase ml-1">Department</label>
+<select class="w-full text-body-sm border-outline-variant rounded-lg p-2 focus:ring-1 focus:ring-primary">
+<option>All Depts</option>
+<option>IT Ops</option>
+<option>Marketing</option>
+<option>Finance</option>
+</select>
+</div>
+<div class="space-y-1 md:col-span-1">
+<label class="text-[10px] font-bold text-outline uppercase ml-1">Location</label>
+<select class="w-full text-body-sm border-outline-variant rounded-lg p-2 focus:ring-1 focus:ring-primary">
+<option>All Sites</option>
+<option>HQ - NY</option>
+<option>London Tech Hub</option>
+<option>Remote</option>
+</select>
+</div>
+<div class="flex items-end">
+<button class="w-full h-[38px] bg-secondary text-white rounded-lg flex items-center justify-center gap-xs hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-sm">filter_alt</span>
+<span class="text-label-md font-label-md">Apply Filters</span>
+</button>
+</div>
+</section>
+<!-- Asset Table Container -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[1000px]">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-lg py-md text-label-sm text-on-surface-variant font-bold uppercase tracking-wider">Asset Tag</th>
+<th class="px-lg py-md text-label-sm text-on-surface-variant font-bold uppercase tracking-wider">Name &amp; Spec</th>
+<th class="px-lg py-md text-label-sm text-on-surface-variant font-bold uppercase tracking-wider">Category</th>
+<th class="px-lg py-md text-label-sm text-on-surface-variant font-bold uppercase tracking-wider">Status</th>
+<th class="px-lg py-md text-label-sm text-on-surface-variant font-bold uppercase tracking-wider">Location</th>
+<th class="px-lg py-md text-label-sm text-on-surface-variant font-bold uppercase tracking-wider">Current Holder</th>
+<th class="px-lg py-md text-label-sm text-on-surface-variant font-bold uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-data-tabular text-body-sm font-semibold">AF-0001</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant scale-75">laptop_mac</span>
+</div>
+<div>
+<p class="text-body-sm font-semibold">MacBook Pro 16" M3</p>
+<p class="text-[11px] text-on-surface-variant">SN: C02DF9KJ0D3</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md"><span class="text-body-sm">Hardware</span></td>
+<td class="px-lg py-md">
+<span class="status-allocated px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide">Allocated</span>
+</td>
+<td class="px-lg py-md"><span class="text-body-sm">HQ - Room 402</span></td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<div class="w-6 h-6 rounded-full bg-primary-fixed flex items-center justify-center text-[10px] font-bold">JD</div>
+<span class="text-body-sm">Jane Doe</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline text-label-md font-bold flex items-center justify-end gap-1 ml-auto">
+                                            View History <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-data-tabular text-body-sm font-semibold">AF-0012</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant scale-75">monitor</span>
+</div>
+<div>
+<p class="text-body-sm font-semibold">Dell UltraSharp 32"</p>
+<p class="text-[11px] text-on-surface-variant">SN: CN-0H75J9-1293</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md"><span class="text-body-sm">Hardware</span></td>
+<td class="px-lg py-md">
+<span class="status-available px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide">Available</span>
+</td>
+<td class="px-lg py-md"><span class="text-body-sm">Warehouse A</span></td>
+<td class="px-lg py-md">
+<span class="text-body-sm text-outline italic">Unassigned</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline text-label-md font-bold flex items-center justify-end gap-1 ml-auto">
+                                            View History <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-data-tabular text-body-sm font-semibold">AF-0045</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant scale-75">camera</span>
+</div>
+<div>
+<p class="text-body-sm font-semibold">Sony A7 IV Kit</p>
+<p class="text-[11px] text-on-surface-variant">SN: 4429301-S</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md"><span class="text-body-sm">Media</span></td>
+<td class="px-lg py-md">
+<span class="status-maintenance px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide">Maintenance</span>
+</td>
+<td class="px-lg py-md"><span class="text-body-sm">Service Center</span></td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed flex items-center justify-center text-[10px] font-bold">MK</div>
+<span class="text-body-sm">Mike Ross</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline text-label-md font-bold flex items-center justify-end gap-1 ml-auto">
+                                            View History <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-md font-data-tabular text-body-sm font-semibold">AF-0089</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant scale-75">router</span>
+</div>
+<div>
+<p class="text-body-sm font-semibold">Cisco Catalyst 9300</p>
+<p class="text-[11px] text-on-surface-variant">SN: FDO21420R3A</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md"><span class="text-body-sm">Infrastructure</span></td>
+<td class="px-lg py-md">
+<span class="status-lost px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide">Lost</span>
+</td>
+<td class="px-lg py-md"><span class="text-body-sm text-error">Unknown</span></td>
+<td class="px-lg py-md">
+<span class="text-body-sm text-outline italic">Missing</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline text-label-md font-bold flex items-center justify-end gap-1 ml-auto">
+                                            View History <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination -->
+<div class="px-lg py-md bg-surface-container border-t border-outline-variant flex items-center justify-between">
+<p class="text-label-sm text-on-surface-variant">Showing 1-10 of 2,451 assets</p>
+<div class="flex items-center gap-xs">
+<button class="p-1 hover:bg-surface-container-highest rounded border border-outline-variant disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="px-3 py-1 bg-primary text-white text-label-md font-bold rounded">1</button>
+<button class="px-3 py-1 hover:bg-surface-container-highest text-label-md rounded">2</button>
+<button class="px-3 py-1 hover:bg-surface-container-highest text-label-md rounded">3</button>
+<span class="mx-1">...</span>
+<button class="px-3 py-1 hover:bg-surface-container-highest text-label-md rounded">245</button>
+<button class="p-1 hover:bg-surface-container-highest rounded border border-outline-variant">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Secondary Visual Insights (Asymmetric Layout) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Mini Map or Location Heatmap -->
+<div class="lg:col-span-2 h-64 bg-white border border-outline-variant rounded-xl p-md relative overflow-hidden group">
+<div class="flex justify-between items-center mb-md">
+<h3 class="text-label-md font-bold uppercase text-outline">Asset Distribution</h3>
+<button class="text-primary text-[11px] font-bold">Open Full Map</button>
+</div>
+<div class="absolute inset-0 z-0 opacity-80 group-hover:scale-105 transition-transform duration-700 pointer-events-none" data-alt="A clean, minimalist vector map of a corporate headquarters campus and its surrounding urban environment. The map uses a monochrome palette with shades of gray and navy blue, featuring subtle glowing dots representing asset concentrations. The style is technical, professional, and sophisticated, avoiding clutter for a data-driven look." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0N9xAan5R_H4gVhPPokkutYJssH8PGTZsdu6P5rnuU7OmQkvRCRsVoh2Dmt_0QY3AjtRVvVm-TK78sR4lVJmP0iAlnsn5u0f4pcYcS-z2-T4d98jYydO17U3Bj65BLrmUcshCuKFM-eq6q5mBDC9WYXrZC2a93pan4tNFlYKrltmUI6dj_d9bLPxiHM9uN3BqKuG59k_clAzR79R2hXn8nMrsGnuxqEzmLWDcsXcbDcZmuLylSsNppT9_w1G5elWh8WNr9tzL2077')"></div>
+<div class="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-sm">
+<div class="bg-white/90 backdrop-blur-sm p-sm border border-outline-variant/30 rounded-lg shadow-sm">
+<p class="text-[10px] font-bold text-outline uppercase">HQ - NY</p>
+<p class="text-headline-sm font-bold text-primary">1,204</p>
+</div>
+<div class="bg-white/90 backdrop-blur-sm p-sm border border-outline-variant/30 rounded-lg shadow-sm">
+<p class="text-[10px] font-bold text-outline uppercase">LDN Tech</p>
+<p class="text-headline-sm font-bold text-primary">842</p>
+</div>
+</div>
+</div>
+<!-- Quick Stats Chart -->
+<div class="h-64 bg-white border border-outline-variant rounded-xl p-md flex flex-col">
+<h3 class="text-label-md font-bold uppercase text-outline mb-lg">Condition Health</h3>
+<div class="flex-1 flex items-end gap-3 justify-between pb-sm">
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-surface-container rounded-t-sm relative group overflow-hidden" style="height: 85%;">
+<div class="absolute bottom-0 w-full bg-primary group-hover:opacity-80 transition-all h-full"></div>
+</div>
+<span class="text-[10px] font-bold text-outline">EXCELLENT</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-surface-container rounded-t-sm relative group overflow-hidden" style="height: 45%;">
+<div class="absolute bottom-0 w-full bg-secondary group-hover:opacity-80 transition-all h-full"></div>
+</div>
+<span class="text-[10px] font-bold text-outline">GOOD</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-surface-container rounded-t-sm relative group overflow-hidden" style="height: 15%;">
+<div class="absolute bottom-0 w-full bg-tertiary-fixed-dim group-hover:opacity-80 transition-all h-full"></div>
+</div>
+<span class="text-[10px] font-bold text-outline">POOR</span>
+</div>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-sm">Overall asset fleet health is at 92.4% (Optimal).</p>
+</div>
+</div>
+</div>
+<!-- Floating Micro-Interactions Script -->
+<script>
+                // Example of simple hover interaction enhancement
+                document.querySelectorAll('tr').forEach(row => {
+                    row.addEventListener('mouseenter', () => {
+                        row.querySelector('.material-symbols-outlined.text-sm')?.classList.add('translate-x-1');
+                    });
+                    row.addEventListener('mouseleave', () => {
+                        row.querySelector('.material-symbols-outlined.text-sm')?.classList.remove('translate-x-1');
+                    });
+                });
+            </script>
+</main>
+</div>
+</body></html>
