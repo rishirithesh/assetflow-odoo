@@ -22,7 +22,7 @@
 <!-- SIDEBAR -->
 <aside class="fixed left-0 top-0 h-screen w-sidebar-width flex flex-col border-r border-outline-variant bg-primary-container z-50">
 <div class="px-lg py-xl">
-<h1 class="text-headline-md font-headline-md font-extrabold text-on-primary-fixed">AssetFlow</h1>
+<h1 class="text-headline-md font-headline-md font-extrabold text-white">AssetFlow</h1>
 <p class="text-label-sm font-label-sm text-on-primary-container opacity-70">Enterprise Asset Management</p>
 </div>
 <nav class="flex-1 px-md space-y-xs overflow-y-auto custom-scrollbar">
@@ -31,37 +31,9 @@
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
 <span class="text-label-md font-label-md">Dashboard</span>
 </a>
-<a class="flex items-center gap-md text-on-surface-variant hover:bg-on-primary-fixed-variant transition-colors px-md py-sm rounded-lg group" href="#">
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-on-primary-fixed-variant transition-colors px-md py-sm rounded-lg group" href="org_view_admin.html">
 <span class="material-symbols-outlined text-on-primary-container group-hover:text-on-primary-fixed">settings</span>
 <span class="text-label-md font-label-md text-on-primary-container group-hover:text-on-primary-fixed">Org Setup</span>
-</a>
-<a class="flex items-center gap-md text-on-surface-variant hover:bg-on-primary-fixed-variant transition-colors px-md py-sm rounded-lg group" href="#">
-<span class="material-symbols-outlined text-on-primary-container group-hover:text-on-primary-fixed">inventory_2</span>
-<span class="text-label-md font-label-md text-on-primary-container group-hover:text-on-primary-fixed">Asset Directory</span>
-</a>
-<a class="flex items-center gap-md text-on-surface-variant hover:bg-on-primary-fixed-variant transition-colors px-md py-sm rounded-lg group" href="#">
-<span class="material-symbols-outlined text-on-primary-container group-hover:text-on-primary-fixed">handshake</span>
-<span class="text-label-md font-label-md text-on-primary-container group-hover:text-on-primary-fixed">Allocation</span>
-</a>
-<a class="flex items-center gap-md text-on-surface-variant hover:bg-on-primary-fixed-variant transition-colors px-md py-sm rounded-lg group" href="#">
-<span class="material-symbols-outlined text-on-primary-container group-hover:text-on-primary-fixed">calendar_month</span>
-<span class="text-label-md font-label-md text-on-primary-container group-hover:text-on-primary-fixed">Bookings</span>
-</a>
-<a class="flex items-center gap-md text-on-surface-variant hover:bg-on-primary-fixed-variant transition-colors px-md py-sm rounded-lg group" href="#">
-<span class="material-symbols-outlined text-on-primary-container group-hover:text-on-primary-fixed">build</span>
-<span class="text-label-md font-label-md text-on-primary-container group-hover:text-on-primary-fixed">Maintenance</span>
-</a>
-<a class="flex items-center gap-md text-on-surface-variant hover:bg-on-primary-fixed-variant transition-colors px-md py-sm rounded-lg group" href="#">
-<span class="material-symbols-outlined text-on-primary-container group-hover:text-on-primary-fixed">fact_check</span>
-<span class="text-label-md font-label-md text-on-primary-container group-hover:text-on-primary-fixed">Audits</span>
-</a>
-<a class="flex items-center gap-md text-on-surface-variant hover:bg-on-primary-fixed-variant transition-colors px-md py-sm rounded-lg group" href="#">
-<span class="material-symbols-outlined text-on-primary-container group-hover:text-on-primary-fixed">analytics</span>
-<span class="text-label-md font-label-md text-on-primary-container group-hover:text-on-primary-fixed">Reports</span>
-</a>
-<a class="flex items-center gap-md text-on-surface-variant hover:bg-on-primary-fixed-variant transition-colors px-md py-sm rounded-lg group" href="#">
-<span class="material-symbols-outlined text-on-primary-container group-hover:text-on-primary-fixed">history</span>
-<span class="text-label-md font-label-md text-on-primary-container group-hover:text-on-primary-fixed">Activity</span>
 </a>
 </nav>
 <div class="p-md mt-auto border-t border-on-primary-fixed-variant/20">
@@ -83,10 +55,10 @@
 <input class="bg-transparent border-none focus:ring-0 text-body-sm w-full" placeholder="Search assets, IDs, or users..." type="text"/>
 </div>
 <div class="flex items-center gap-md">
-<button class="p-2 hover:bg-surface-container-highest rounded-full relative transition-colors">
+<a href="notifications.html" class="p-2 hover:bg-surface-container-highest rounded-full relative transition-colors" aria-label="Notifications">
 <span class="material-symbols-outlined">notifications</span>
 <span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
-</button>
+</a>
 <button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors">
 <span class="material-symbols-outlined">settings</span>
 </button>
