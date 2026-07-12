@@ -1,5 +1,10 @@
-from fastapi import FastAPI
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy import func
 from sqlalchemy.future import select
 
 from app.core.config import settings
@@ -19,6 +24,9 @@ from app.api.audits import router as audits_router
 from app.api.notifications import router as notifications_router
 from app.api.reports import router as reports_router
 from app.api.dashboard import router as dashboard_router
+
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+PUBLIC_DIR = BASE_DIR / "public"
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -46,6 +54,29 @@ app.include_router(notifications_router, prefix=settings.API_V1_STR)
 app.include_router(reports_router, prefix=settings.API_V1_STR)
 app.include_router(dashboard_router, prefix=settings.API_V1_STR)
 
+app.mount("/static", StaticFiles(directory=str(PUBLIC_DIR)), name="static")
+
+@app.get("/{page_name}.html")
+def serve_html(page_name: str):
+    file_path = PUBLIC_DIR / f"{page_name}.html"
+    if file_path.exists() and file_path.is_file():
+        return FileResponse(file_path)
+    raise HTTPException(status_code=404, detail="Page not found")
+
+@app.get("/")
+def read_root():
+    landing_page = PUBLIC_DIR / "landing_page.html"
+    if landing_page.exists():
+        return FileResponse(landing_page)
+    return {"status": "AssetFlow ERP Backend running successfully"}
+
+@app.api_route("/{path:path}", methods=["GET", "HEAD"])
+def serve_nested_html(path: str):
+    file_path = PUBLIC_DIR / path
+    if file_path.exists() and file_path.is_file():
+        return FileResponse(file_path)
+    raise HTTPException(status_code=404, detail="Page not found")
+
 @app.on_event("startup")
 async def on_startup():
     # Automatically create tables for SQLite/Supabase if not present
@@ -55,32 +86,35 @@ async def on_startup():
 
     # Seed initial data (Admin user, Default Categories, Default Locations)
     async with AsyncSessionLocal() as db:
-        # Check if admin already exists
-        admin_email = "admin@assetflow.com"
-        result = await db.execute(select(User).where(User.email == admin_email))
-        admin = result.scalars().first()
-        
-        if not admin:
-            # Create default Admin User
-            admin = User(
-                email=admin_email,
-                hashed_password=get_password_hash("adminpassword123"),
-                role=UserRole.ADMIN,
-                is_active=True
-            )
-            db.add(admin)
-            await db.flush()
+        demo_users = [
+            ("admin@assetflow.com", "adminpassword123", UserRole.ADMIN, "System Administrator"),
+            ("assetmanager@assetflow.com", "assetmanager123", UserRole.ASSET_MANAGER, "Asset Manager Demo"),
+            ("depthead@assetflow.com", "depthead123", UserRole.DEPARTMENT_HEAD, "Department Head Demo"),
+            ("employee@assetflow.com", "employee123", UserRole.EMPLOYEE, "Employee Demo"),
+        ]
 
-            # Create corresponding EmployeeProfile
-            profile = EmployeeProfile(
-                user_id=admin.id,
-                name="System Administrator",
-                phone="123-456-7890",
-                status="Active"
-            )
-            db.add(profile)
+        for email, password, role, name in demo_users:
+            result = await db.execute(select(User).where(User.email == email))
+            user = result.scalars().first()
+            if not user:
+                user = User(
+                    email=email,
+                    hashed_password=get_password_hash(password),
+                    role=role,
+                    is_active=True,
+                )
+                db.add(user)
+                await db.flush()
 
-            # Seed default categories
+                profile = EmployeeProfile(
+                    user_id=user.id,
+                    name=name,
+                    phone="123-456-7890",
+                    status="Active",
+                )
+                db.add(profile)
+
+        if not await db.scalar(select(func.count()).select_from(AssetCategory)):
             categories = [
                 AssetCategory(name="Laptops", description="Office laptops and portable workstations", warranty_period=36, depreciation_years=3),
                 AssetCategory(name="Monitors", description="External desktop monitors", warranty_period=24, depreciation_years=5),
@@ -89,7 +123,7 @@ async def on_startup():
             ]
             db.add_all(categories)
 
-            # Seed default locations
+        if not await db.scalar(select(func.count()).select_from(Location)):
             locations = [
                 Location(name="HQ Server Room", building="Building A", floor="Ground", room="SR-101"),
                 Location(name="Main Boardroom", building="Building A", floor="2nd", room="BR-202"),
@@ -97,8 +131,5 @@ async def on_startup():
             ]
             db.add_all(locations)
 
-            await db.commit()
+        await db.commit()
 
-@app.get("/")
-def read_root():
-    return {"status": "AssetFlow ERP Backend running successfully"}

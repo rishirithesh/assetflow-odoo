@@ -286,14 +286,36 @@
             employee: '/employee/emp_dashboard.html'
         };
 
-        document.getElementById('form-login').addEventListener('submit', function(event) {
+        document.getElementById('form-login').addEventListener('submit', async function(event) {
             event.preventDefault();
             const role = document.getElementById('login-role').value;
+            const email = document.querySelector('#form-login input[type="email"]').value;
+            const password = document.querySelector('#form-login input[type="password"]').value;
+
             if (!role || !loginRedirectMap[role]) {
                 alert('Please select your role to continue.');
                 return;
             }
-            window.location.href = loginRedirectMap[role];
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.detail || 'Login failed');
+                }
+
+                localStorage.setItem('assetflow_token', data.access_token);
+                localStorage.setItem('assetflow_role', data.role);
+                localStorage.setItem('assetflow_user', JSON.stringify({ id: data.user_id, name: data.name }));
+                window.location.href = loginRedirectMap[role];
+            } catch (error) {
+                alert(error.message || 'Unable to sign in. Please try again.');
+            }
         });
     </script>
 </body></html>
