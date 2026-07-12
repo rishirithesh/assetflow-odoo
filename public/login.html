@@ -161,7 +161,7 @@
 </div>
 <div class="flex flex-col gap-sm">
 <label class="font-label-md text-label-md text-on-surface-variant">System Role</label>
-<select class="w-full px-md py-sm rounded-lg border border-outline-variant bg-surface-container-low text-on-surface text-body-md font-body-md appearance-none" required="">
+<select id="login-role" class="w-full px-md py-sm rounded-lg border border-outline-variant bg-surface-container-low text-on-surface text-body-md font-body-md appearance-none" required="">
 <option disabled="" selected="" value="">Select Role</option>
 <option value="admin">Admin</option>
 <option value="asset_manager">Asset Manager</option>
@@ -277,6 +277,23 @@
             btn.addEventListener('mouseleave', () => {
                 btn.style.transform = 'scale(1)';
             });
+        });
+
+        const loginRedirectMap = {
+            admin: 'public/admin/dashboard_adm.html',
+            asset_manager: '/asset_manager/dashboard_asset_manager.html',
+            dept_head: '/Department_head/dashboard_dept_head.html',
+            employee: '/employee/emp_dashboard.html'
+        };
+
+        document.getElementById('form-login').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const role = document.getElementById('login-role').value;
+            if (!role || !loginRedirectMap[role]) {
+                alert('Please select your role to continue.');
+                return;
+            }
+            window.location.href = loginRedirectMap[role];
         });
     </script>
 </body></html>

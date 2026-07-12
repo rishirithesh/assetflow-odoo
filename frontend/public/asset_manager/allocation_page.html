@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AssetFlow - Asset Allocation &amp; Transfer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#c2c6d6",
+                        "secondary": "#b7c8e1",
+                        "secondary-container": "#3a4a5f",
+                        "surface-container-highest": "#32353c",
+                        "surface-container": "#1d2027",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "surface": "#10131a",
+                        "on-secondary-fixed": "#0b1c30",
+                        "inverse-on-surface": "#2e3038",
+                        "background": "#10131a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "on-surface": "#e1e2ec",
+                        "outline": "#8c909f",
+                        "tertiary": "#ffb786",
+                        "on-secondary": "#213145",
+                        "primary-fixed-dim": "#adc6ff",
+                        "primary-fixed": "#d8e2ff",
+                        "on-background": "#e1e2ec",
+                        "primary": "#adc6ff",
+                        "on-tertiary-container": "#461f00",
+                        "error-container": "#93000a",
+                        "surface-dim": "#10131a",
+                        "outline-variant": "#424754",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-primary": "#002e6a",
+                        "inverse-primary": "#005ac2",
+                        "on-primary-container": "#00285d",
+                        "tertiary-container": "#df7412",
+                        "on-primary-fixed": "#001a42",
+                        "surface-container-low": "#191b23",
+                        "on-tertiary-fixed": "#311400",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#a9bad3",
+                        "error": "#ffb4ab",
+                        "primary-container": "#4d8eff",
+                        "on-primary-fixed-variant": "#004395",
+                        "tertiary-fixed": "#ffdcc6",
+                        "surface-variant": "#32353c",
+                        "surface-container-high": "#272a31",
+                        "surface-container-lowest": "#0b0e15",
+                        "inverse-surface": "#e1e2ec",
+                        "surface-tint": "#adc6ff",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#d3e4fe",
+                        "surface-bright": "#363941",
+                        "on-tertiary": "#502400"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "md": "16px",
+                        "base": "4px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "xl": "40px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["JetBrains Mono"],
+                        "label-xs": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "label-xs": ["10px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #10131a;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="text-on-background bg-background">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-zinc-950 border-r border-zinc-800 flex flex-col z-50">
+<div class="p-lg">
+<h1 class="text-headline-md font-extrabold text-primary tracking-tight">AssetFlow</h1>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-widest mt-xs">Enterprise Asset Management</p>
+</div>
+<nav class="flex-1 px-md py-sm space-y-xs overflow-y-auto scrollbar-hide">
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-body-md font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-body-md font-semibold">Org Setup</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-body-md font-semibold">Asset Directory</span>
+</a>
+<a class="flex items-center gap-md bg-primary text-on-primary font-bold px-md py-sm rounded-lg scale-[0.98] transition-all duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+<span class="text-body-md font-semibold">Allocation</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="text-body-md font-semibold">Bookings</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+<span class="text-body-md font-semibold">Maintenance</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="text-body-md font-semibold">Audits</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-body-md font-semibold">Reports</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-body-md font-semibold">Activity</span>
+</a>
+</nav>
+<div class="p-md border-t border-outline-variant">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs uppercase">AA</div>
+<div>
+<p class="text-body-md text-on-surface font-bold">Asset Admin</p>
+<p class="text-label-xs text-on-surface-variant">Enterprise HQ</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[260px] flex-1 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 w-full px-lg sticky top-0 z-40 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-lg">
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg w-64 focus:ring-2 focus:ring-primary focus:outline-none text-body-md text-on-surface placeholder-on-surface-variant transition-all" placeholder="Search assets or transfers..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-sm"></div>
+<button class="px-md py-1.5 bg-primary text-on-primary font-bold rounded-lg hover:opacity-90 transition-opacity">
+                New Allocation
+            </button>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-lg max-w-[1440px] mx-auto w-full space-y-lg">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-headline-lg font-bold text-primary">Asset Allocation &amp; Transfer</h2>
+<p class="text-body-md text-on-surface-variant mt-xs">Manage equipment lifecycle, employee assignments, and return workflows.</p>
+</div>
+<div class="flex gap-sm">
+<div class="px-md py-sm bg-surface-container border border-outline-variant rounded-lg flex items-center gap-sm shadow-sm">
+<span class="material-symbols-outlined text-primary" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<div>
+<p class="text-label-xs text-on-surface-variant uppercase font-bold">Total Assets</p>
+<p class="text-headline-md font-bold text-on-surface">1,284</p>
+</div>
+</div>
+<div class="px-md py-sm bg-surface-container border border-outline-variant rounded-lg flex items-center gap-sm shadow-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="swap_horiz" style="font-variation-settings: 'FILL' 1;">swap_horiz</span>
+<div>
+<p class="text-label-xs text-on-surface-variant uppercase font-bold">Pending Transfers</p>
+<p class="text-headline-md font-bold text-secondary">28</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bento-grid">
+<!-- Section: Allocate Asset Flow -->
+<section class="col-span-12 lg:col-span-4 space-y-lg">
+<div class="bg-surface-container border border-outline-variant rounded-xl p-lg shadow-sm">
+<h3 class="text-headline-md font-bold mb-md text-on-surface">Allocate Asset</h3>
+<div class="space-y-md">
+<!-- Select Asset -->
+<div>
+<label class="text-label-xs font-bold text-on-surface-variant uppercase mb-xs block">Select Asset</label>
+<div class="relative">
+<select class="w-full border border-outline-variant rounded-lg p-sm appearance-none bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none text-body-md text-on-surface pr-10">
+<option>MacBook Pro 16" (M3 Max)</option>
+<option>Dell UltraSharp 32" 4K</option>
+<option>Wacom Cintiq Pro 24</option>
+<option>iPhone 15 Pro Max (Testing Unit)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- Select Employee -->
+<div>
+<label class="text-label-xs font-bold text-on-surface-variant uppercase mb-xs block">Select Employee</label>
+<div class="relative">
+<select class="w-full border border-outline-variant rounded-lg p-sm appearance-none bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none text-body-md text-on-surface pr-10">
+<option>Select Employee...</option>
+<option>Priya Sharma (Engineering)</option>
+<option>Alex Chen (Design)</option>
+<option>Jordan Smith (Product)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- Expected Return Date -->
+<div>
+<label class="text-label-xs font-bold text-on-surface-variant uppercase mb-xs block">Expected Return Date</label>
+<input class="w-full border border-outline-variant rounded-lg p-sm bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none text-body-md text-on-surface" type="date"/>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary font-bold rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-sm mt-md">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+                            Process Allocation
+                        </button>
+</div>
+</div>
+<!-- Conflict Rule UI Example -->
+<div class="bg-error-container/10 border border-error-container/40 rounded-xl p-lg shadow-sm">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-error" data-icon="block" style="font-variation-settings: 'FILL' 1;">block</span>
+<h3 class="text-headline-md font-bold text-error">Allocation Blocked</h3>
+</div>
+<div class="flex gap-md items-start p-md bg-surface-container-highest/40 rounded-lg border border-error-container/20">
+<div class="w-12 h-12 rounded-lg bg-surface-container-lowest overflow-hidden shrink-0 border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="MacBook Pro photograph" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALqY2PdSWqTJ2F8m7sJxB2sQVOJ4UyOmPtkZ3GgU043TC_r3Ja-nGvsG_uHyr6wvIjGxyIbrTt9HrI3zDFgVCPPoX49OXf0U32KdAYo-N9cKUzn0DRwb7H7HxJinqvKnh0pG-uEbZlkx2GUY5ded8zGvETz5BUQYNyd1kUSTMJdzb0bEW1Eelx8D01FeqHM0Onk2D5j7gg67DG8I89HEXzMXywkT748Vxeric3_8nRuj-85b1CIyNgpOLmW2xrjAjT0R0e4s65Bzob"/>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-bold text-on-surface">MacBook Pro 14" (ID: #APL-992)</p>
+<p class="text-body-sm text-on-surface-variant mt-xs">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container text-[10px] font-bold uppercase mr-xs">Locked</span>
+                                Currently held by <strong class="text-on-surface">Priya Sharma</strong>
+</p>
+</div>
+</div>
+<div class="mt-lg flex flex-col gap-sm">
+<p class="text-body-sm text-on-surface-variant italic">Direct allocation is disabled for items currently in use. Please request a transfer instead.</p>
+<button class="w-full py-3 bg-secondary text-on-secondary font-bold rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+                            Initiate Transfer Request
+                        </button>
+</div>
+</div>
+</section>
+<!-- Section: Transfer Workflow Table -->
+<section class="col-span-12 lg:col-span-8">
+<div class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col h-full">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-high">
+<h3 class="text-headline-md font-bold text-on-surface">Transfer Workflow Tracking</h3>
+<div class="flex gap-xs">
+<button class="px-sm py-1 bg-primary-container text-on-primary-container text-label-sm rounded border border-primary/20">All</button>
+<button class="px-sm py-1 hover:bg-surface-container-highest text-on-surface-variant text-label-sm rounded border border-transparent transition-colors">Requested</button>
+<button class="px-sm py-1 hover:bg-surface-container-highest text-on-surface-variant text-label-sm rounded border border-transparent transition-colors">Approved</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-label-xs text-on-surface-variant uppercase tracking-wider">
+<th class="px-lg py-sm font-bold">Asset</th>
+<th class="px-lg py-sm font-bold">From / To</th>
+<th class="px-lg py-sm font-bold">Status</th>
+<th class="px-lg py-sm font-bold">Date Initiated</th>
+<th class="px-lg py-sm font-bold text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-highest transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded border border-outline-variant bg-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="laptop_mac">laptop_mac</span>
+</div>
+<div>
+<p class="text-body-md font-bold text-on-surface">Dell Precision 5000</p>
+<p class="text-label-xs text-on-surface-variant">#DL-5520-22</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs text-body-sm">
+<span class="font-bold text-on-surface">Mark O.</span>
+<span class="material-symbols-outlined text-on-surface-variant text-xs" data-icon="arrow_forward">arrow_forward</span>
+<span class="text-primary font-bold">Sarah L.</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-primary/20 text-primary text-[11px] font-bold uppercase">Requested</span>
+</td>
+<td class="px-lg py-md text-body-sm text-on-surface-variant">Oct 24, 2023</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline text-body-md font-bold">View Details</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-highest transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded border border-outline-variant bg-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="monitor">monitor</span>
+</div>
+<div>
+<p class="text-body-md font-bold text-on-surface">LG DualUp Monitor</p>
+<p class="text-label-xs text-on-surface-variant">#LG-DU-481</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs text-body-sm">
+<span class="font-bold text-on-surface">Admin</span>
+<span class="material-symbols-outlined text-on-surface-variant text-xs" data-icon="arrow_forward">arrow_forward</span>
+<span class="text-primary font-bold">David W.</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-bold uppercase">Approved</span>
+</td>
+<td class="px-lg py-md text-body-sm text-on-surface-variant">Oct 22, 2023</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline text-body-md font-bold">Release Asset</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-highest transition-colors group">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded border border-outline-variant bg-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="camera_alt">camera_alt</span>
+</div>
+<div>
+<p class="text-body-md font-bold text-on-surface">Sony A7 IV Kit</p>
+<p class="text-label-xs text-on-surface-variant">#SN-A7-009</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs text-body-sm">
+<span class="font-bold text-on-surface">James K.</span>
+<span class="material-symbols-outlined text-on-surface-variant text-xs" data-icon="arrow_forward">arrow_forward</span>
+<span class="text-primary font-bold">Maria R.</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold uppercase">Re-Allocated</span>
+</td>
+<td class="px-lg py-md text-body-sm text-on-surface-variant">Oct 20, 2023</td>
+<td class="px-lg py-md text-right">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors text-body-md font-bold">Archive</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-auto p-md border-t border-outline-variant text-center bg-surface-container-high">
+<button class="text-body-md font-bold text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center gap-xs mx-auto">
+                            View Full History
+                            <span class="material-symbols-outlined text-sm" data-icon="arrow_outward">arrow_outward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Section: Return Flow Section -->
+<section class="col-span-12">
+<div class="bg-surface-container border border-outline-variant rounded-xl p-lg shadow-sm">
+<div class="flex justify-between items-center mb-lg">
+<div>
+<h3 class="text-headline-md font-bold text-on-surface">Active Allocations &amp; Returns</h3>
+<p class="text-body-sm text-on-surface-variant">Check-in assets and verify condition status.</p>
+</div>
+<div class="flex gap-md">
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-sm" data-icon="filter_list">filter_list</span>
+<select class="pl-8 pr-4 py-1.5 bg-surface-container-lowest border border-outline-variant text-on-surface rounded text-body-md focus:outline-none">
+<option>Soonest Return First</option>
+<option>Overdue Only</option>
+<option>High Value First</option>
+</select>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Return Card 1 -->
+<div class="bg-surface-container-high border border-outline-variant rounded-lg p-md hover:border-primary transition-colors flex flex-col">
+<div class="flex justify-between items-start mb-md">
+<div class="flex gap-sm">
+<div class="w-12 h-12 bg-surface-container-lowest border border-outline-variant rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="tablet_mac">tablet_mac</span>
+</div>
+<div>
+<p class="text-body-md font-bold text-on-surface">iPad Pro 12.9"</p>
+<p class="text-label-xs text-on-surface-variant">Allocated to: <strong class="text-on-surface">Nina G.</strong></p>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-tertiary-container/30 text-tertiary text-[10px] font-bold uppercase rounded border border-tertiary/20">Due Today</span>
+</div>
+<div class="space-y-sm mb-lg">
+<div>
+<label class="text-label-xs font-bold text-on-surface-variant uppercase mb-xs block">Check-in Condition</label>
+<div class="grid grid-cols-3 gap-xs">
+<button class="py-1 border border-outline-variant rounded text-label-xs text-on-surface-variant hover:bg-emerald-500/10 hover:border-emerald-500 hover:text-emerald-400">Excellent</button>
+<button class="py-1 border border-outline-variant rounded text-label-xs text-on-surface-variant hover:bg-amber-500/10 hover:border-amber-500 hover:text-amber-400">Good</button>
+<button class="py-1 border border-outline-variant rounded text-label-xs text-on-surface-variant hover:bg-error/10 hover:border-error hover:text-error">Damaged</button>
+</div>
+</div>
+<textarea class="w-full border border-outline-variant rounded p-sm bg-surface-container-lowest text-on-surface text-body-sm h-16 focus:ring-1 focus:ring-primary focus:outline-none" placeholder="Condition notes..."></textarea>
+</div>
+<button class="mt-auto w-full py-2 bg-surface-container-highest text-primary font-bold rounded hover:bg-primary hover:text-on-primary transition-all flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="keyboard_return">keyboard_return</span>
+                                Mark as Returned
+                            </button>
+</div>
+<!-- Return Card 2 -->
+<div class="bg-surface-container-high border border-outline-variant rounded-lg p-md hover:border-primary transition-colors flex flex-col opacity-80">
+<div class="flex justify-between items-start mb-md">
+<div class="flex gap-sm">
+<div class="w-12 h-12 bg-surface-container-lowest border border-outline-variant rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="headset">headset</span>
+</div>
+<div>
+<p class="text-body-md font-bold text-on-surface">Sony WH-1000XM5</p>
+<p class="text-label-xs text-on-surface-variant">Allocated to: <strong class="text-on-surface">Kevin T.</strong></p>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase rounded">Oct 30</span>
+</div>
+<div class="space-y-sm mb-lg">
+<div>
+<label class="text-label-xs font-bold text-on-surface-variant uppercase mb-xs block">Check-in Condition</label>
+<div class="grid grid-cols-3 gap-xs">
+<button class="py-1 border border-outline-variant rounded text-label-xs text-on-surface-variant">Excellent</button>
+<button class="py-1 border border-outline-variant rounded text-label-xs text-on-surface-variant">Good</button>
+<button class="py-1 border border-outline-variant rounded text-label-xs text-on-surface-variant">Damaged</button>
+</div>
+</div>
+<textarea class="w-full border border-outline-variant rounded p-sm bg-surface-container-lowest text-on-surface text-body-sm h-16 focus:ring-1 focus:ring-primary focus:outline-none" placeholder="Condition notes..."></textarea>
+</div>
+<button class="mt-auto w-full py-2 bg-surface-container-highest text-primary font-bold rounded hover:bg-primary hover:text-on-primary transition-all flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="keyboard_return">keyboard_return</span>
+                                Mark as Returned
+                            </button>
+</div>
+<!-- Return Card 3 (Overdue) -->
+<div class="bg-error-container/10 border border-error/40 rounded-lg p-md hover:border-error transition-colors flex flex-col">
+<div class="flex justify-between items-start mb-md">
+<div class="flex gap-sm">
+<div class="w-12 h-12 bg-surface-container-lowest border border-error/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-error" data-icon="phone_iphone">phone_iphone</span>
+</div>
+<div>
+<p class="text-body-md font-bold text-on-surface">iPhone 14 Pro</p>
+<p class="text-label-xs text-on-surface-variant">Allocated to: <strong class="text-on-surface">Emma S.</strong></p>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-error text-on-error text-[10px] font-bold uppercase rounded">OVERDUE</span>
+</div>
+<div class="space-y-sm mb-lg">
+<div class="p-sm bg-error-container/20 rounded border border-error-container text-error text-[11px] font-bold">
+<span class="material-symbols-outlined text-xs align-sub mr-1" data-icon="warning">warning</span>
+                                    Return was expected 5 days ago.
+                                </div>
+<div>
+<label class="text-label-xs font-bold text-on-surface-variant uppercase mb-xs block">Check-in Condition</label>
+<div class="grid grid-cols-3 gap-xs">
+<button class="py-1 border border-outline-variant rounded text-label-xs text-on-surface-variant">Excellent</button>
+<button class="py-1 border border-outline-variant rounded text-label-xs text-on-surface-variant">Good</button>
+<button class="py-1 border border-outline-variant rounded text-label-xs text-on-surface-variant">Damaged</button>
+</div>
+</div>
+<textarea class="w-full border border-outline-variant rounded p-sm bg-surface-container-lowest text-on-surface text-body-sm h-16 focus:ring-1 focus:ring-primary focus:outline-none" placeholder="Condition notes..."></textarea>
+</div>
+<div class="flex gap-xs mt-auto">
+<button class="flex-1 py-2 border border-error text-error hover:bg-error hover:text-on-error font-bold rounded transition-all text-body-md">Report Lost</button>
+<button class="flex-1 py-2 bg-primary text-on-primary font-bold rounded hover:opacity-90 transition-all text-body-md">Returned</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-auto py-lg px-lg border-t border-outline-variant bg-surface flex justify-between items-center">
+<p class="text-label-xs text-on-surface-variant">© 2023 AssetFlow Enterprise • v2.4.1</p>
+<div class="flex gap-md">
+<a class="text-label-xs text-on-surface-variant hover:text-primary transition-colors" href="#">Documentation</a>
+<a class="text-label-xs text-on-surface-variant hover:text-primary transition-colors" href="#">Support Portal</a>
+<a class="text-label-xs text-on-surface-variant hover:text-primary transition-colors" href="#">API Status</a>
+</div>
+</footer>
+</main>
+<script>
+    // Simple micro-interaction for active states and feedback
+    document.querySelectorAll('button, a').forEach(el => {
+        el.addEventListener('mousedown', () => {
+            el.classList.add('scale-[0.98]');
+        });
+        el.addEventListener('mouseup', () => {
+            el.classList.remove('scale-[0.98]');
+        });
+        el.addEventListener('mouseleave', () => {
+            el.classList.remove('scale-[0.98]');
+        });
+    });
+
+    // Toggle condition buttons active state
+    document.querySelectorAll('.grid-cols-3 button').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const parent = this.parentElement;
+            parent.querySelectorAll('button').forEach(b => {
+                b.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+                b.classList.add('border-outline-variant', 'text-on-surface-variant');
+            });
+            this.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+            this.classList.remove('border-outline-variant', 'text-on-surface-variant');
+        });
+    });
+</script>
+</body></html>

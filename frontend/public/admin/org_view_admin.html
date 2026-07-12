@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html class="light dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Org Setup - AssetFlow Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-container-low": "#1b1b1f", "on-tertiary-fixed-variant": "#6c391f", "on-tertiary-container": "#b87758", "on-tertiary": "#51230b", "error-container": "#93000a", "tertiary-fixed": "#ffdbcc", surface: "#131317", "surface-container-lowest": "#0d0e11", "outline-variant": "#45464f", "surface-container": "#1f1f23", "surface-bright": "#39393d", "primary-fixed-dim": "#b6c4fd", "on-primary-container": "#7785ba", "on-error": "#690005", "on-primary": "#1f2e5d", "secondary-fixed-dim": "#c1c5de", "on-tertiary-fixed": "#351000", background: "#131317", "on-background": "#e4e2e6", "on-secondary-fixed-variant": "#41465a", "surface-container-highest": "#343438", "surface-tint": "#b6c4fd", "inverse-primary": "#4e5c8e", error: "#ffb4ab", "primary-fixed": "#dce1ff", "on-secondary": "#2b3043", primary: "#b6c4fd", "on-surface": "#e4e2e6", "tertiary-container": "#3b1300", "surface-variant": "#343438", secondary: "#c1c5de", "tertiary-fixed-dim": "#ffb693", "on-secondary-fixed": "#161b2d", "on-surface-variant": "#c6c6d0", "surface-dim": "#131317", "secondary-container": "#43485d", "on-secondary-container": "#b3b7d0", outline: "#8f909a", "primary-container": "#0b1c4b", tertiary: "#ffb693", "on-primary-fixed": "#061847", "on-primary-fixed-variant": "#364475", "secondary-fixed": "#dde1fb", "on-error-container": "#ffdad6", "inverse-on-surface": "#303034", "inverse-surface": "#e4e2e6", "surface-container-high": "#292a2d"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {"max-container": "1440px", xs: "4px", sm: "8px", md: "16px", "sidebar-width": "260px", lg: "24px", xl: "32px", gutter: "16px", base: "4px"}, fontFamily: {"headline-lg": ["Inter"], "body-md": ["Inter"], "headline-sm": ["Inter"], "headline-md": ["Inter"], "body-sm": ["Inter"], "label-md": ["Inter"], "body-lg": ["Inter"], "label-sm": ["Inter"], "data-tabular": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"headline-lg": ["30px", {lineHeight: "38px", letterSpacing: "-0.02em", fontWeight: "600"}], "body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}], "headline-sm": ["20px", {lineHeight: "28px", fontWeight: "600"}], "headline-md": ["24px", {lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-sm": ["13px", {lineHeight: "18px", fontWeight: "400"}], "label-md": ["12px", {lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600"}], "body-lg": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-sm": ["11px", {lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "700"}], "data-tabular": ["14px", {lineHeight: "20px", fontWeight: "450"}]}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #F8FAFC;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E2E8F0;
+            border-radius: 10px;
+        }
+        .tab-active {
+            border-bottom: 2px solid #000000;
+            color: #000000;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background overflow-hidden h-screen flex">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="flex flex-col h-screen w-sidebar-width border-r border-outline-variant dark:border-outline bg-primary-container shrink-0 z-50">
+<div class="p-lg">
+<h1 class="text-headline-md font-headline-md font-extrabold text-on-primary">AssetFlow</h1>
+<p class="text-label-sm font-label-sm text-on-primary-container mt-xs">Enterprise Asset Management</p>
+</div>
+<nav class="flex-1 px-md space-y-xs overflow-y-auto custom-scrollbar mt-md">
+<!-- Nav Item: Dashboard -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary-fixed-dim group-hover:text-white" data-icon="dashboard">dashboard</span>
+<span class="text-label-sm font-label-sm text-primary-fixed-dim group-hover:text-white">Dashboard</span>
+</a>
+<!-- Nav Item: Org Setup (ACTIVE) -->
+<a class="flex items-center gap-md bg-secondary text-on-secondary font-bold px-md py-sm rounded-lg scale-[0.98] transition-all duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="text-label-sm font-label-sm">Org Setup</span>
+</a>
+<!-- Nav Item: Asset Directory -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary-fixed-dim group-hover:text-white" data-icon="inventory_2">inventory_2</span>
+<span class="text-label-sm font-label-sm text-primary-fixed-dim group-hover:text-white">Asset Directory</span>
+</a>
+<!-- Nav Item: Allocation -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary-fixed-dim group-hover:text-white" data-icon="handshake">handshake</span>
+<span class="text-label-sm font-label-sm text-primary-fixed-dim group-hover:text-white">Allocation</span>
+</a>
+<!-- Nav Item: Bookings -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary-fixed-dim group-hover:text-white" data-icon="calendar_month">calendar_month</span>
+<span class="text-label-sm font-label-sm text-primary-fixed-dim group-hover:text-white">Bookings</span>
+</a>
+<!-- Nav Item: Maintenance -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary-fixed-dim group-hover:text-white" data-icon="build">build</span>
+<span class="text-label-sm font-label-sm text-primary-fixed-dim group-hover:text-white">Maintenance</span>
+</a>
+<!-- Nav Item: Audits -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary-fixed-dim group-hover:text-white" data-icon="fact_check">fact_check</span>
+<span class="text-label-sm font-label-sm text-primary-fixed-dim group-hover:text-white">Audits</span>
+</a>
+<!-- Nav Item: Reports -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary-fixed-dim group-hover:text-white" data-icon="analytics">analytics</span>
+<span class="text-label-sm font-label-sm text-primary-fixed-dim group-hover:text-white">Reports</span>
+</a>
+<!-- Nav Item: Activity -->
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors group" href="#">
+<span class="material-symbols-outlined text-primary-fixed-dim group-hover:text-white" data-icon="history">history</span>
+<span class="text-label-sm font-label-sm text-primary-fixed-dim group-hover:text-white">Activity</span>
+</a>
+</nav>
+<div class="p-md border-t border-on-primary-fixed-variant">
+<div class="flex items-center gap-md bg-on-primary-fixed-variant/20 p-sm rounded-lg">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of a senior asset manager in a corporate office, featuring clean studio lighting and a neutral, minimalist background with corporate blue and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaMiDUYtpH4Zzla-pebzq0kUHKd6t1y5G71PtjPt8ka_7YwsyWPKcs1KiBiTck9EfnxXzOyyqUPLZoV2N1afF-_Kvm-doqHIXjnzddNhPDiGjmvJai4JOcZ75V4yMCZWS8Ff1vOk8KDPJX8i-im9uKNJtL5P68KiJFgzoR2ulHN-bNa1Oh8lcS5z4WxkeHvluFCl7ttWJIOG1WDWLP0KjCs7lomrhAiDfLInXwjHTJaKcf0uFkDDhvv7493CpwUe-dat7wpSzmUhRa"/>
+<div class="overflow-hidden">
+<p class="text-on-primary text-label-md truncate">Admin User</p>
+<p class="text-on-primary-container text-label-sm truncate">Super Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col min-w-0 bg-background h-screen overflow-hidden">
+<!-- TopNavBar (Authority: JSON) -->
+<header class="flex justify-between items-center h-16 w-full px-lg sticky top-0 z-40 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-lg flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded-lg pl-10 pr-4 py-2 text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="Search organization..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-sm"></div>
+<button class="px-md py-2 bg-primary text-on-primary text-label-md font-label-md rounded-lg hover:opacity-80 transition-opacity">
+                    Asset Admin
+                </button>
+</div>
+</header>
+<!-- Screen Content -->
+<div class="flex-1 overflow-y-auto p-lg custom-scrollbar">
+<div class="max-w-container mx-auto">
+<div class="mb-xl flex flex-col gap-sm">
+<h2 class="text-headline-lg font-headline-lg text-on-background">Organization Setup</h2>
+<p class="text-body-md text-on-surface-variant">Configure your enterprise hierarchy, asset categories, and team permissions from a centralized dashboard.</p>
+</div>
+<!-- Tabbed Interface Control -->
+<div class="flex gap-xl border-b border-outline-variant mb-lg overflow-x-auto whitespace-nowrap">
+<button class="tab-active pb-md text-label-md font-label-md flex items-center gap-sm px-xs transition-all" id="tab-dept" onclick="switchTab('dept')">
+<span class="material-symbols-outlined text-[18px]" data-icon="corporate_fare">corporate_fare</span>
+                        Department Management
+                    </button>
+<button class="text-on-surface-variant pb-md text-label-md font-label-md flex items-center gap-sm px-xs transition-all hover:text-primary" id="tab-cat" onclick="switchTab('cat')">
+<span class="material-symbols-outlined text-[18px]" data-icon="category">category</span>
+                        Asset Category Management
+                    </button>
+<button class="text-on-surface-variant pb-md text-label-md font-label-md flex items-center gap-sm px-xs transition-all hover:text-primary" id="tab-emp" onclick="switchTab('emp')">
+<span class="material-symbols-outlined text-[18px]" data-icon="group">group</span>
+                        Employee Directory
+                    </button>
+</div>
+<!-- Tab A: Department Management -->
+<div class="tab-content block animate-in fade-in duration-300" id="content-dept">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<div class="md:col-span-12 flex justify-between items-center mb-md">
+<h3 class="text-headline-sm font-headline-sm">Active Departments</h3>
+<button class="flex items-center gap-sm bg-primary text-on-primary px-md py-sm rounded-lg text-label-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                                Add Department
+                            </button>
+</div>
+<div class="md:col-span-12 overflow-hidden bg-surface-container-lowest border border-outline-variant rounded-xl">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-md py-md text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">Department Name</th>
+<th class="px-md py-md text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">Department Head</th>
+<th class="px-md py-md text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant text-center">Hierarchy</th>
+<th class="px-md py-md text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant text-right">Status</th>
+<th class="px-md py-md text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary-fixed" data-icon="terminal">terminal</span>
+</div>
+<span class="font-medium text-body-md">Engineering</span>
+</div>
+</td>
+<td class="px-md py-md text-body-md">Alex Rivera</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-sm py-xs rounded bg-surface-container-highest text-label-sm">Level 1 (Parent)</span>
+</td>
+<td class="px-md py-md text-right">
+<div class="inline-flex items-center cursor-pointer">
+<div class="w-8 h-4 bg-primary rounded-full relative">
+<div class="absolute right-0.5 top-0.5 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-md text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-fixed" data-icon="palette">palette</span>
+</div>
+<span class="font-medium text-body-md">Creative Design</span>
+</div>
+</td>
+<td class="px-md py-md text-body-md">Sarah Chen</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-sm py-xs rounded bg-surface-container-highest text-label-sm">Level 2 (Subsidiary)</span>
+</td>
+<td class="px-md py-md text-right">
+<div class="inline-flex items-center cursor-pointer">
+<div class="w-8 h-4 bg-primary rounded-full relative">
+<div class="absolute right-0.5 top-0.5 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-md text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-secondary-fixed" data-icon="payments">payments</span>
+</div>
+<span class="font-medium text-body-md">Financial Operations</span>
+</div>
+</td>
+<td class="px-md py-md text-body-md">Jordan Smythe</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-sm py-xs rounded bg-surface-container-highest text-label-sm">Level 1 (Parent)</span>
+</td>
+<td class="px-md py-md text-right">
+<div class="inline-flex items-center cursor-pointer">
+<div class="w-8 h-4 bg-outline-variant rounded-full relative">
+<div class="absolute left-0.5 top-0.5 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+</td>
+<td class="px-md py-md text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Tab B: Asset Category Management -->
+<div class="tab-content hidden animate-in fade-in duration-300" id="content-cat">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Category Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col h-full hover:shadow-lg transition-shadow">
+<div class="flex items-center justify-between mb-md">
+<div class="w-12 h-12 bg-primary-fixed rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed text-[28px]" data-icon="devices">devices</span>
+</div>
+<span class="bg-emerald-500/10 text-emerald-700 text-label-sm px-sm py-xs rounded-full">Active</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm mb-xs">Electronics</h4>
+<p class="text-body-sm text-on-surface-variant mb-lg">Laptops, monitors, mobile devices and peripheral hardware across all sites.</p>
+<div class="mt-auto border-t border-outline-variant pt-md">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-sm uppercase">Category Fields</p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container px-sm py-xs rounded text-label-sm">Serial Number</span>
+<span class="bg-surface-container px-sm py-xs rounded text-label-sm">MAC Address</span>
+<span class="bg-surface-container px-sm py-xs rounded text-label-sm">Warranty Expiry</span>
+<span class="bg-surface-container px-sm py-xs rounded text-label-sm">+4 more</span>
+</div>
+</div>
+<button class="mt-lg w-full border border-outline-variant text-on-surface font-label-md py-2 rounded-lg hover:bg-surface-container transition-colors">Edit Category</button>
+</div>
+<!-- Category Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col h-full hover:shadow-lg transition-shadow">
+<div class="flex items-center justify-between mb-md">
+<div class="w-12 h-12 bg-secondary-fixed rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[28px]" data-icon="chair">chair</span>
+</div>
+<span class="bg-emerald-500/10 text-emerald-700 text-label-sm px-sm py-xs rounded-full">Active</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm mb-xs">Furniture</h4>
+<p class="text-body-sm text-on-surface-variant mb-lg">Ergonomic chairs, height-adjustable desks, and meeting room infrastructure.</p>
+<div class="mt-auto border-t border-outline-variant pt-md">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-sm uppercase">Category Fields</p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container px-sm py-xs rounded text-label-sm">Material Type</span>
+<span class="bg-surface-container px-sm py-xs rounded text-label-sm">Floor Assigned</span>
+<span class="bg-surface-container px-sm py-xs rounded text-label-sm">Condition Code</span>
+</div>
+</div>
+<button class="mt-lg w-full border border-outline-variant text-on-surface font-label-md py-2 rounded-lg hover:bg-surface-container transition-colors">Edit Category</button>
+</div>
+<!-- Category Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col h-full hover:shadow-lg transition-shadow">
+<div class="flex items-center justify-between mb-md">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed text-[28px]" data-icon="local_shipping">local_shipping</span>
+</div>
+<span class="bg-amber-500/10 text-amber-700 text-label-sm px-sm py-xs rounded-full">In Review</span>
+</div>
+<h4 class="text-headline-sm font-headline-sm mb-xs">Vehicles</h4>
+<p class="text-body-sm text-on-surface-variant mb-lg">Corporate fleet, delivery vans, and specialized industrial transport assets.</p>
+<div class="mt-auto border-t border-outline-variant pt-md">
+<p class="text-label-sm font-label-sm text-on-surface-variant mb-sm uppercase">Category Fields</p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-surface-container px-sm py-xs rounded text-label-sm">License Plate</span>
+<span class="bg-surface-container px-sm py-xs rounded text-label-sm">Engine Capacity</span>
+<span class="bg-surface-container px-sm py-xs rounded text-label-sm">Last Service</span>
+</div>
+</div>
+<button class="mt-lg w-full border border-outline-variant text-on-surface font-label-md py-2 rounded-lg hover:bg-surface-container transition-colors">Edit Category</button>
+</div>
+</div>
+</div>
+<!-- Tab C: Employee Directory -->
+<div class="tab-content hidden animate-in fade-in duration-300" id="content-emp">
+<div class="flex flex-col gap-lg">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-md">
+<div>
+<h3 class="text-headline-sm font-headline-sm">Employee Directory</h3>
+<p class="text-body-sm text-on-surface-variant">Promote employees to administrative or management roles.</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-sm bg-surface-container-lowest border border-outline-variant text-on-surface px-md py-sm rounded-lg text-label-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                                    Filters
+                                </button>
+<button class="flex items-center gap-sm bg-primary text-on-primary px-md py-sm rounded-lg text-label-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="person_add">person_add</span>
+                                    Bulk Import
+                                </button>
+</div>
+</div>
+<div class="overflow-hidden bg-surface-container-lowest border border-outline-variant rounded-xl">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-md py-md text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">Name</th>
+<th class="px-md py-md text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">Email</th>
+<th class="px-md py-md text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">Department</th>
+<th class="px-md py-md text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant">Current Role</th>
+<th class="px-md py-md text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant text-center">Status</th>
+<th class="px-md py-md text-label-sm font-label-sm uppercase tracking-wider text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full" data-alt="A professional studio portrait of a woman with dark hair, wearing a clean white shirt, against a soft gray background. The lighting is sophisticated and bright, matching a professional corporate UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjIXYTeXkt4RFXolO5g01ea5pklHEmSdxLkDmuUSTzfWDJDUvnUhlPnrucQZ43QyBsZ5KC-smv34YPvEs6Jk5JtBZDm22S3hqXkTNOn1Mff1ANJTVkK6uwe1U4FkQUJWm6O8q_sbfT_U7EaO9s3cRrxuxTp473KRLcYRoxwO-6mUej6c-s-8VqmWNcyDNv3vMjsrACYyQDmio7QjXjTF_zVmx3I25bNF3sSJ0fkBOZdaCaPR9fuyFbdGMa6iokRRiKYHz5h5ay1wu4"/>
+<span class="font-medium text-body-md">Eleanor Shellstrop</span>
+</div>
+</td>
+<td class="px-md py-md text-body-md text-on-surface-variant">e.shellstrop@assetflow.com</td>
+<td class="px-md py-md text-body-md">Engineering</td>
+<td class="px-md py-md text-body-md">Senior Developer</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-emerald-500/10 text-emerald-700 text-label-sm">Active</span>
+</td>
+<td class="px-md py-md text-right">
+<button class="bg-surface-container-highest text-on-surface text-label-sm px-md py-1.5 rounded hover:bg-primary hover:text-on-primary transition-all" onclick="toggleModal('roleModal')">Assign Role</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full" data-alt="A high-quality corporate headshot of a smiling man with glasses, wearing a navy blue blazer. The background is a blurred modern office space with clean lines and natural lighting, maintaining a systematic and reliable professional tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx-yB_uS79prTDvGygX_VF5_V1OWkHoI_4E7rROhULKDrWL_8kW8b1oe7UGv7CIyC_ghgaq_JDJ32rWE_LwW8r-nl6Bo0fg9EcYeALn1Mcn3MWvmbg1wOXIrYpVwnvS8Reut1vPhf44Metu1crPB0SQv-lH6eLFNKDD6UmDsUAqiHr69qyZc_vUt1l2ic2YBMGk-a7J0BKWw7ENht8FVvB4Tl3OV-birEaV69SjeJmINksm3pZdObnNCsHxraq8hKTdPN450lot-ov"/>
+<span class="font-medium text-body-md">Chidi Anagonye</span>
+</div>
+</td>
+<td class="px-md py-md text-body-md text-on-surface-variant">c.anagonye@assetflow.com</td>
+<td class="px-md py-md text-body-md">Financial Ops</td>
+<td class="px-md py-md text-body-md">Analyst</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-emerald-500/10 text-emerald-700 text-label-sm">Active</span>
+</td>
+<td class="px-md py-md text-right">
+<button class="bg-surface-container-highest text-on-surface text-label-sm px-md py-1.5 rounded hover:bg-primary hover:text-on-primary transition-all" onclick="toggleModal('roleModal')">Assign Role</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full" data-alt="A professional headshot of a woman in her late 30s with a confident expression, wearing a minimalist black turtleneck. The lighting is crisp and modern, creating a professional and efficient business-oriented look suitable for a high-utility enterprise dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbi2cj5cGey1mowfW2J8caO6sHt4Mf7p8UEKHhfk_UIZYjhdvgbuNQqMcP1pfclcj3xjETxgH9m6V9GIrEHv-PuEkas-NXLrzQ65lwQ5FIeBE1FkAiSBIiKSR3blfqwfF8Xo9Ys7bPQlUhS8DeKG2h5JfAPNTY3Ma5UrnVFomToCHmaQA-8Ymk7Syn4Cr6mX4WWQp5auryNCtpivSoy9n2pVKHkK5LXsri2nqIeg3oD3cLik84aD_qUJhu_vThoBiul4eJKe_HxRgj"/>
+<span class="font-medium text-body-md">Tahani Al-Jamil</span>
+</div>
+</td>
+<td class="px-md py-md text-body-md text-on-surface-variant">t.jamil@assetflow.com</td>
+<td class="px-md py-md text-body-md">Creative Design</td>
+<td class="px-md py-md text-body-md">Dept Head</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-emerald-500/10 text-emerald-700 text-label-sm">Active</span>
+</td>
+<td class="px-md py-md text-right">
+<button class="bg-surface-container-highest text-on-surface text-label-sm px-md py-1.5 rounded hover:bg-primary hover:text-on-primary transition-all" onclick="toggleModal('roleModal')">Assign Role</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="px-md py-md bg-surface-container-low flex items-center justify-between">
+<span class="text-label-sm text-on-surface-variant">Showing 3 of 42 employees</span>
+<div class="flex gap-sm">
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded bg-white"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded bg-primary text-on-primary text-label-sm font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded bg-white text-label-sm">2</button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded bg-white text-label-sm">3</button>
+<button class="w-8 h-8 flex items-center justify-center border border-outline-variant rounded bg-white"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal: Role Promotion -->
+<div class="fixed inset-0 z-[100] hidden bg-black/40 backdrop-blur-sm flex items-center justify-center" id="roleModal">
+<div class="bg-surface-container-lowest w-full max-w-[480px] rounded-xl shadow-xl overflow-hidden border border-outline-variant animate-in zoom-in-95 duration-200">
+<div class="flex items-center justify-between p-lg border-b border-outline-variant">
+<h4 class="text-headline-sm font-headline-sm">Promote Employee</h4>
+<button class="p-1 hover:bg-surface-container rounded-full" onclick="toggleModal('roleModal')"><span class="material-symbols-outlined" data-icon="close">close</span></button>
+</div>
+<div class="p-lg space-y-lg">
+<div>
+<label class="block text-label-md font-label-md mb-xs">Select New Role</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg p-md text-body-md focus:ring-2 focus:ring-primary/20">
+<option>Department Head</option>
+<option>Asset Manager</option>
+<option>Facility Coordinator</option>
+<option>General Employee</option>
+</select>
+</div>
+<div>
+<label class="block text-label-md font-label-md mb-xs">Authority Level</label>
+<div class="grid grid-cols-2 gap-sm">
+<button class="flex items-center justify-center gap-sm border-2 border-primary bg-primary/5 p-md rounded-lg text-label-md font-bold text-primary">
+<span class="material-symbols-outlined" data-icon="shield_person">shield_person</span>
+                            High Access
+                        </button>
+<button class="flex items-center justify-center gap-sm border border-outline-variant p-md rounded-lg text-label-md font-medium text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+                            Read Only
+                        </button>
+</div>
+</div>
+<div class="bg-surface-container-low p-md rounded-lg border border-outline-variant flex gap-md">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="info">info</span>
+<p class="text-body-sm text-on-surface-variant">Promoting an employee to 'Department Head' will grant them approval rights for all asset requests within their assigned department.</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-lg flex justify-end gap-md">
+<button class="px-md py-sm text-label-md font-medium text-on-surface-variant hover:underline" onclick="toggleModal('roleModal')">Cancel</button>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg text-label-md font-bold shadow-sm hover:opacity-90 active:scale-95 transition-all">Confirm Promotion</button>
+</div>
+</div>
+</div>
+<script>
+        function switchTab(tab) {
+            // Hide all content
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            
+            // Show selected content
+            const activeContent = document.getElementById('content-' + tab);
+            activeContent.classList.remove('hidden');
+            activeContent.classList.add('block');
+            
+            // Reset tab styles
+            const tabs = ['dept', 'cat', 'emp'];
+            tabs.forEach(t => {
+                const tabEl = document.getElementById('tab-' + t);
+                tabEl.classList.remove('tab-active');
+                tabEl.classList.add('text-on-surface-variant');
+            });
+            
+            // Active tab style
+            const currentTab = document.getElementById('tab-' + tab);
+            currentTab.classList.add('tab-active');
+            currentTab.classList.remove('text-on-surface-variant');
+        }
+
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+    </script>
+</body></html>
