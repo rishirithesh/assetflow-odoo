@@ -5,8 +5,8 @@ from sqlalchemy.orm import selectinload
 
 from app.db.session import get_db
 from app.models.models import User, EmployeeProfile, UserRole
-from app.schemas.schemas import UserCreate, UserLogin, Token, UserResponse, EmployeeResponse
-from app.auth.security import get_password_hash, verify_password, create_access_token
+from app.schemas.schemas import UserCreate, UserLogin, Token, UserResponse, EmployeeResponse, PasswordResetRequest, PasswordResetConfirm
+from app.auth.security import get_password_hash, verify_password, create_access_token, create_refresh_token, create_password_reset_token, decode_token
 from app.auth.deps import get_current_active_user
 from app.utils.logging import log_activity
 
@@ -51,7 +51,6 @@ async def signup(user_in: UserCreate, db: AsyncSession = Depends(get_db)):
 
 @router.post("/login", response_model=Token)
 async def login(credentials: UserLogin, db: AsyncSession = Depends(get_db)):
-    # Find user by email
     result = await db.execute(
         select(User)
         .where(User.email == credentials.email)
@@ -70,25 +69,88 @@ async def login(credentials: UserLogin, db: AsyncSession = Depends(get_db)):
             detail="Inactive user account"
         )
 
-    # Fetch name from employee profile
     name = user.email
     if user.employee_profile:
         name = user.employee_profile.name
 
-    access_token = create_access_token(
-        subject=user.email,
-        role=user.role.value,
-        user_id=user.id
-    )
+    access_token = create_access_token(subject=user.email, role=user.role.value, user_id=user.id)
+    refresh_token = create_refresh_token(subject=user.email, role=user.role.value, user_id=user.id)
 
     await log_activity(db, user.id, "Login", "users", user.id, f"User logged in: {user.email}")
     return {
         "access_token": access_token,
+        "refresh_token": refresh_token,
         "token_type": "bearer",
         "role": user.role.value,
         "user_id": user.id,
-        "name": name
+        "name": name,
     }
+
+
+@router.post("/refresh", response_model=Token)
+async def refresh_token(refresh_token: str, db: AsyncSession = Depends(get_db)):
+    try:
+        payload = decode_token(refresh_token)
+    except Exception as exc:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token") from exc
+
+    if payload.get("type") != "refresh":
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
+
+    user_result = await db.execute(select(User).where(User.id == payload.get("user_id")))
+    user = user_result.scalars().first()
+    if not user or not user.is_active:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User is no longer active")
+
+    access_token = create_access_token(subject=user.email, role=user.role.value, user_id=user.id)
+    new_refresh_token = create_refresh_token(subject=user.email, role=user.role.value, user_id=user.id)
+    return {
+        "access_token": access_token,
+        "refresh_token": new_refresh_token,
+        "token_type": "bearer",
+        "role": user.role.value,
+        "user_id": user.id,
+        "name": user.email,
+    }
+
+
+@router.post("/logout")
+async def logout():
+    return {"message": "Logged out successfully"}
+
+
+@router.post("/forgot-password")
+async def forgot_password(payload: PasswordResetRequest, db: AsyncSession = Depends(get_db)):
+    user_result = await db.execute(select(User).where(User.email == payload.email))
+    user = user_result.scalars().first()
+    if not user:
+        return {"message": "If the email exists, a reset link has been sent."}
+
+    reset_token = create_password_reset_token(subject=user.email, user_id=user.id)
+    await log_activity(db, user.id, "Password Reset Requested", "users", user.id, f"Password reset requested for {user.email}")
+    return {"message": "If the email exists, a reset link has been sent.", "reset_token": reset_token}
+
+
+@router.post("/reset-password")
+async def reset_password(payload: PasswordResetConfirm, db: AsyncSession = Depends(get_db)):
+    try:
+        decoded = decode_token(payload.token)
+    except Exception as exc:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired reset token") from exc
+
+    if decoded.get("type") != "password_reset":
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid reset token")
+
+    user_result = await db.execute(select(User).where(User.id == decoded.get("user_id")))
+    user = user_result.scalars().first()
+    if not user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+
+    user.hashed_password = get_password_hash(payload.new_password)
+    db.add(user)
+    await db.commit()
+    await log_activity(db, user.id, "Password Reset", "users", user.id, "Password reset completed")
+    return {"message": "Password reset successful"}
 
 @router.get("/me", response_model=EmployeeResponse)
 async def get_me(

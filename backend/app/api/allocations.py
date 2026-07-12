@@ -244,6 +244,44 @@ async def request_transfer(
     )
     return res.scalars().first()
 
+@router.post("/transfers/{id}/reject", response_model=TransferResponse, dependencies=[require_roles([UserRole.ADMIN, UserRole.ASSET_MANAGER, UserRole.DEPARTMENT_HEAD])])
+async def reject_transfer(
+    id: int,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_active_user)
+):
+    res = await db.execute(
+        select(Transfer)
+        .where((Transfer.id == id) & (Transfer.status == TransferStatus.PENDING))
+        .options(selectinload(Transfer.asset), selectinload(Transfer.from_employee), selectinload(Transfer.to_employee))
+    )
+    transfer = res.scalars().first()
+    if not transfer:
+        raise HTTPException(status_code=404, detail="Pending transfer request not found")
+
+    transfer.status = TransferStatus.REJECTED
+    transfer.approved_by_id = current_user.id
+    transfer.action_date = datetime.datetime.utcnow()
+    db.add(transfer)
+    await db.commit()
+    await db.refresh(transfer)
+
+    await log_activity(db, current_user.id, "Reject Transfer", "transfers", transfer.id, f"Rejected transfer of asset {transfer.asset.name}")
+    await create_notification(db, transfer.from_employee.user_id, f"Your transfer request for asset '{transfer.asset.name}' was rejected.", "Transfer Approved")
+
+    res = await db.execute(
+        select(Transfer)
+        .where(Transfer.id == transfer.id)
+        .options(
+            selectinload(Transfer.asset).selectinload(Asset.category),
+            selectinload(Transfer.asset).selectinload(Asset.location_rel),
+            selectinload(Transfer.from_employee),
+            selectinload(Transfer.to_employee)
+        )
+    )
+    return res.scalars().first()
+
+
 @router.post("/transfers/{id}/approve", response_model=TransferResponse, dependencies=[require_roles([UserRole.ADMIN, UserRole.ASSET_MANAGER, UserRole.DEPARTMENT_HEAD])])
 async def approve_transfer(
     id: int,

@@ -7,8 +7,8 @@ from typing import List, Optional
 import datetime
 
 from app.db.session import get_db
-from app.models.models import Asset, AssetCategory, Location, User, UserRole, AssetStatus, Allocation, MaintenanceRequest, AuditResult
-from app.schemas.schemas import AssetCreate, AssetUpdate, AssetResponse, LocationCreate, LocationResponse
+from app.models.models import Asset, AssetCategory, Location, User, UserRole, AssetStatus, Allocation, MaintenanceRequest, AuditResult, AssetImage, AssetDocument
+from app.schemas.schemas import AssetCreate, AssetUpdate, AssetResponse, LocationCreate, LocationResponse, AssetImageResponse, AssetDocumentResponse
 from app.auth.deps import get_current_active_user, require_roles
 from app.utils.logging import log_activity
 
@@ -171,6 +171,68 @@ async def create_asset(
 
     await log_activity(db, current_user.id, "Register Asset", "assets", asset.id, f"Registered asset: {asset.name} ({asset.asset_tag})")
     return asset_loaded
+
+@router.delete("/assets/{id}", dependencies=[require_roles([UserRole.ADMIN, UserRole.ASSET_MANAGER])])
+async def delete_asset(
+    id: int,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_active_user)
+):
+    result = await db.execute(select(Asset).where(Asset.id == id))
+    asset = result.scalars().first()
+    if not asset:
+        raise HTTPException(status_code=404, detail="Asset not found")
+
+    await db.delete(asset)
+    await db.commit()
+    await log_activity(db, current_user.id, "Delete Asset", "assets", id, f"Deleted asset: {asset.name}")
+    return {"message": "Asset deleted"}
+
+
+@router.post("/assets/{id}/images", response_model=AssetImageResponse, dependencies=[require_roles([UserRole.ADMIN, UserRole.ASSET_MANAGER])])
+async def upload_asset_image(
+    id: int,
+    file_name: str,
+    file_url: str,
+    file_type: Optional[str] = None,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_active_user)
+):
+    asset_result = await db.execute(select(Asset).where(Asset.id == id))
+    asset = asset_result.scalars().first()
+    if not asset:
+        raise HTTPException(status_code=404, detail="Asset not found")
+
+    image = AssetImage(asset_id=id, file_name=file_name, file_url=file_url, file_type=file_type)
+    db.add(image)
+    await db.commit()
+    await db.refresh(image)
+    await log_activity(db, current_user.id, "Upload Asset Image", "asset_images", image.id, f"Uploaded image for asset {asset.name}")
+    return image
+
+
+@router.post("/assets/{id}/documents", response_model=AssetDocumentResponse, dependencies=[require_roles([UserRole.ADMIN, UserRole.ASSET_MANAGER])])
+async def upload_asset_document(
+    id: int,
+    title: str,
+    file_name: str,
+    file_url: str,
+    doc_type: Optional[str] = None,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_active_user)
+):
+    asset_result = await db.execute(select(Asset).where(Asset.id == id))
+    asset = asset_result.scalars().first()
+    if not asset:
+        raise HTTPException(status_code=404, detail="Asset not found")
+
+    document = AssetDocument(asset_id=id, title=title, file_name=file_name, file_url=file_url, doc_type=doc_type)
+    db.add(document)
+    await db.commit()
+    await db.refresh(document)
+    await log_activity(db, current_user.id, "Upload Asset Document", "asset_documents", document.id, f"Uploaded document for asset {asset.name}")
+    return document
+
 
 @router.put("/assets/{id}", response_model=AssetResponse, dependencies=[require_roles([UserRole.ADMIN, UserRole.ASSET_MANAGER])])
 async def update_asset(

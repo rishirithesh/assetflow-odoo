@@ -6,6 +6,7 @@ from app.models.models import UserRole, AssetCondition, AssetStatus, AllocationS
 # Token Schemas
 class Token(BaseModel):
     access_token: str
+    refresh_token: Optional[str] = None
     token_type: str
     role: str
     user_id: int
@@ -27,6 +28,13 @@ class UserCreate(UserBase):
 
 class UserLogin(UserBase):
     password: str
+
+class PasswordResetRequest(BaseModel):
+    email: EmailStr
+
+class PasswordResetConfirm(BaseModel):
+    token: str
+    new_password: str
 
 class UserResponse(UserBase):
     id: int
@@ -257,6 +265,7 @@ class AuditCycleCreate(BaseModel):
     name: str
     start_date: datetime.datetime
     end_date: datetime.datetime
+    assigned_auditor_id: Optional[int] = None
 
 class AuditCycleResponse(BaseModel):
     id: int
@@ -288,6 +297,29 @@ class AuditResultResponse(BaseModel):
         from_attributes = True
 
 # Notification Schemas
+class AssetImageResponse(BaseModel):
+    id: int
+    asset_id: int
+    file_name: str
+    file_url: str
+    file_type: Optional[str] = None
+    uploaded_at: datetime.datetime
+
+    class Config:
+        from_attributes = True
+
+class AssetDocumentResponse(BaseModel):
+    id: int
+    asset_id: int
+    title: str
+    file_name: str
+    file_url: str
+    doc_type: Optional[str] = None
+    uploaded_at: datetime.datetime
+
+    class Config:
+        from_attributes = True
+
 class NotificationResponse(BaseModel):
     id: int
     user_id: int

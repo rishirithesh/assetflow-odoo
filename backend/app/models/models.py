@@ -156,6 +156,33 @@ class Asset(Base):
     bookings: Mapped[List["Booking"]] = relationship("Booking", back_populates="asset")
     maintenance_requests: Mapped[List["MaintenanceRequest"]] = relationship("MaintenanceRequest", back_populates="asset")
     transfers: Mapped[List["Transfer"]] = relationship("Transfer", back_populates="asset")
+    images: Mapped[List["AssetImage"]] = relationship("AssetImage", back_populates="asset", cascade="all, delete-orphan")
+    documents: Mapped[List["AssetDocument"]] = relationship("AssetDocument", back_populates="asset", cascade="all, delete-orphan")
+
+class AssetImage(Base):
+    __tablename__ = "asset_images"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    asset_id: Mapped[int] = mapped_column(Integer, ForeignKey("assets.id"), nullable=False)
+    file_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    file_url: Mapped[str] = mapped_column(String(1024), nullable=False)
+    file_type: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
+    uploaded_at: Mapped[datetime.datetime] = mapped_column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+
+    asset: Mapped["Asset"] = relationship("Asset", back_populates="images")
+
+class AssetDocument(Base):
+    __tablename__ = "asset_documents"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    asset_id: Mapped[int] = mapped_column(Integer, ForeignKey("assets.id"), nullable=False)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    file_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    file_url: Mapped[str] = mapped_column(String(1024), nullable=False)
+    doc_type: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
+    uploaded_at: Mapped[datetime.datetime] = mapped_column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+
+    asset: Mapped["Asset"] = relationship("Asset", back_populates="documents")
 
 class Allocation(Base):
     __tablename__ = "allocations"
@@ -233,10 +260,12 @@ class AuditCycle(Base):
     start_date: Mapped[datetime.date] = mapped_column(DateTime, nullable=False)
     end_date: Mapped[datetime.date] = mapped_column(DateTime, nullable=False)
     created_by_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id"), nullable=False)
+    assigned_auditor_id: Mapped[Optional[int]] = mapped_column(Integer, ForeignKey("users.id"), nullable=True)
     status: Mapped[AuditCycleStatus] = mapped_column(Enum(AuditCycleStatus), default=AuditCycleStatus.SCHEDULED, nullable=False)
 
     # Relationships
-    created_by: Mapped["User"] = relationship("User")
+    created_by: Mapped["User"] = relationship("User", foreign_keys=[created_by_id])
+    assigned_auditor: Mapped[Optional["User"]] = relationship("User", foreign_keys=[assigned_auditor_id])
     results: Mapped[List["AuditResult"]] = relationship("AuditResult", back_populates="audit_cycle", cascade="all, delete-orphan")
 
 class AuditResult(Base):
@@ -277,6 +306,10 @@ class ActivityLog(Base):
     target_table: Mapped[str] = mapped_column(String(100), nullable=False)
     target_id: Mapped[int] = mapped_column(Integer, nullable=False)
     details: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    old_value: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    new_value: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    ip_address: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
+    user_agent: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     timestamp: Mapped[datetime.datetime] = mapped_column(DateTime, default=datetime.datetime.utcnow, nullable=False)
 
     # Relationships

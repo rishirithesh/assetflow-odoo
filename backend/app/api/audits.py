@@ -28,11 +28,18 @@ async def create_audit_cycle(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_active_user)
 ):
+    assigned_auditor_id = cycle_in.assigned_auditor_id
+    if assigned_auditor_id is not None:
+        auditor_result = await db.execute(select(User).where(User.id == assigned_auditor_id))
+        if not auditor_result.scalars().first():
+            raise HTTPException(status_code=404, detail="Assigned auditor not found")
+
     cycle = AuditCycle(
         name=cycle_in.name,
         start_date=cycle_in.start_date,
         end_date=cycle_in.end_date,
         created_by_id=current_user.id,
+        assigned_auditor_id=assigned_auditor_id,
         status=AuditCycleStatus.SCHEDULED
     )
     db.add(cycle)
