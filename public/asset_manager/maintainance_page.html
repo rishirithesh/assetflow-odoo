@@ -1,13 +1,11 @@
-<!DOCTYPE html>
-
-<html class="light dark" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!DOCTYPE html><html class="light dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>AssetFlow - Maintenance Management</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -67,53 +65,28 @@
 <!-- SideNavBar Integration -->
 <aside class="fixed left-0 top-0 h-screen w-[260px] bg-primary-container flex flex-col border-r border-outline-variant z-50">
 <div class="p-lg flex flex-col gap-xs">
-<span class="text-headline-md font-extrabold text-on-primary">AssetFlow</span>
+<span class="text-headline-md font-extrabold text-white">AssetFlow</span>
 <span class="text-label-sm font-label-sm text-on-primary-container opacity-70 uppercase tracking-wider">Enterprise Asset Management</span>
 </div>
 <nav class="flex-1 px-md py-lg space-y-xs overflow-y-auto">
 <!-- Navigation Items Mapping -->
-<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
-<span class="material-symbols-outlined text-on-primary-container">dashboard</span>
-<span class="text-label-sm font-label-sm text-on-primary-container">Dashboard</span>
-</a>
-<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
-<span class="material-symbols-outlined text-on-primary-container">settings</span>
-<span class="text-label-sm font-label-sm text-on-primary-container">Org Setup</span>
-</a>
-<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
-<span class="material-symbols-outlined text-on-primary-container">inventory_2</span>
-<span class="text-label-sm font-label-sm text-on-primary-container">Asset Directory</span>
-</a>
-<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="allocation_page.html">
 <span class="material-symbols-outlined text-on-primary-container">handshake</span>
 <span class="text-label-sm font-label-sm text-on-primary-container">Allocation</span>
 </a>
-<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
-<span class="material-symbols-outlined text-on-primary-container">calendar_month</span>
-<span class="text-label-sm font-label-sm text-on-primary-container">Bookings</span>
-</a>
-<!-- Active Tab: Maintenance -->
-<a class="flex items-center gap-md bg-secondary text-on-secondary font-bold px-md py-sm rounded-lg scale-[0.98] transition-all" href="#">
-<span class="material-symbols-outlined" data-weight="fill">build</span>
-<span class="text-label-sm font-label-sm">Maintenance</span>
-</a>
-<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="manage_page.html">
 <span class="material-symbols-outlined text-on-primary-container">fact_check</span>
 <span class="text-label-sm font-label-sm text-on-primary-container">Audits</span>
 </a>
-<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
+<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="maintainance_page.html">
 <span class="material-symbols-outlined text-on-primary-container">analytics</span>
-<span class="text-label-sm font-label-sm text-on-primary-container">Reports</span>
-</a>
-<a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-on-primary-fixed-variant transition-colors rounded-lg group" href="#">
-<span class="material-symbols-outlined text-on-primary-container">history</span>
-<span class="text-label-sm font-label-sm text-on-primary-container">Activity</span>
+<span class="text-label-sm font-label-sm text-on-primary-container">Maintanance</span>
 </a>
 </nav>
 <div class="p-md border-t border-on-primary-fixed-variant mt-auto">
 <div class="flex items-center gap-md p-sm rounded-lg hover:bg-on-primary-fixed-variant cursor-pointer">
 <div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="Professional headshot of a male operations manager in a corporate office setting, clean lighting, sharp focus, wearing a blue shirt, neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDj-ZxyN89icDotrBnuKY9kUCB6cht0OPibmVJj5JUgGazzS9QS33ewm_JuSfoihbzZ60H4icb8H2WMBkgDK4s8b2TP9XvBS15hRcgdBS2gA4HCUxDfYCROTVEKGEBSWNEtOu19Xci4VTXu2qXxjP5veJYB9jmU4EvL1aZxFZfrE-xqZdBHSxWjb1jPSAGzX4RXtv39KCsXQbdgpeTrePsizNuCJONApyc5kfbSAz1mZI3YkLVb8R0ThOHz_xdS7vWaaOixNRMlTtbf"/>
+<div class="w-10 h-10 rounded bg-secondary-container flex items-center justify-center text-secondary font-bold">JD</div>
 </div>
 <div class="flex flex-col">
 <span class="text-label-md font-label-md text-on-primary">Asset Admin</span>
@@ -128,7 +101,7 @@
 <div class="flex items-center flex-1">
 <div class="relative w-full max-w-md">
 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
-<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-body-sm focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search maintenance logs or assets..." type="text"/>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-body-sm focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search maintenance logs or assets..." type="text">
 </div>
 </div>
 <div class="flex items-center gap-md">
@@ -154,10 +127,7 @@
 <h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Maintenance Management</h1>
 <p class="text-body-md text-on-surface-variant">Oversee service cycles, track repair workflows, and manage technician assignments.</p>
 </div>
-<button class="flex items-center gap-sm bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md hover:opacity-90 transition-all shadow-sm" onclick="toggleModal('requestModal')">
-<span class="material-symbols-outlined">add</span>
-                    Raise Maintenance Request
-                </button>
+<div class="flex gap-sm"><button class="flex items-center gap-sm bg-surface-container-highest text-on-surface px-md py-sm rounded-lg font-label-md border border-outline-variant hover:bg-surface-container-high transition-all"><span class="material-symbols-outlined">layers</span>Bulk Actions<span class="material-symbols-outlined">expand_more</span></button><button class="flex items-center gap-sm bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md hover:opacity-90 transition-all shadow-sm" onclick="toggleModal('requestModal')"><span class="material-symbols-outlined">add</span>Raise Maintenance Request</button></div>
 </div>
 <!-- Bento Grid Layout -->
 <div class="grid grid-cols-12 gap-lg">
@@ -185,9 +155,9 @@
 <span class="text-body-sm text-on-primary-fixed-variant font-medium">Technicians On-site</span>
 </div>
 <div class="mt-md flex -space-x-2">
-<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 overflow-hidden"><img class="w-full h-full object-cover" data-alt="Close up face of a professional technician wearing a hard hat, engineering aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdzP9q_ujqha6yBoYDSdyUEsWmD3LfEzP_LWqw1kVd4Og1-x0oL4GW6paVC7d6O6CimNc9kJoXPNz3HlExiy0L6F0HefdlqqwfeUQHO6U_SNHpKzvbMIyVPiGOVeAzMhm2YaKYHjTAEaxrihL4ZklZIlhTi93HcFOo8Z5ux7aNIKVz2khIOc1h9yrUnkxFm4pjoOflZ-tamhWM_3zznyR5SOPG6BQcLvOQ7xKPWzIw30VnadS8ciRXuEpdN7UoU2hLXu55ZzMcPqC1"/></div>
-<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 overflow-hidden"><img class="w-full h-full object-cover" data-alt="Technical support specialist headshot, industrial safety gear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxHHAYIPZIjM-hunelyY7JyDpK972IFZSOpRguQ4qZzrMreGKM6Hc66du9glqitkFao-kLBWkjvydUMsjbpbXB75aJJ2Sk9e4Vig3HikPDK5q-Hw4pEuHUzJKcSMcP6boOfyOY7_EDodFRXV2EyOoi8DYe93kElFhC45AfDfvM1O8_y9GqYXY31fAVwQmlYPN05WYP0661A5gVCe6KKe6dD_ol4VkvJ0-Resby8Jr3btCx88Q7j0DpuRdSGO4YJszpKCQ4z5D6DL0h"/></div>
-<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 overflow-hidden"><img class="w-full h-full object-cover" data-alt="Logistics and maintenance manager headshot, corporate uniform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADjSdiaApyAaNiNwN3fzqikAEnGSsc-ilvRTSWIH7vCEbsqoQV_lNvnefiefx2A7WwxbhRTsuLBOqebL3NC5CrbhogpuZ79jCt_toA5mKT5UeMkrd1qVcnfhmkjnhjENU-qO6vL3YciQGy8p1SB6qdaqacw4gw_yBNnll1nC12C0uMi5tBs2qVsDuE2kjZNuU-tms_096eoNhq8G6ooK-I4jUEwj5q80aAWXVeVOHitu5aYLXHy-K1joe8jzPUGA8Iq56tgJwpVu26"/></div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 overflow-hidden"><img class="w-full h-full object-cover" data-alt="Close up face of a professional technician wearing a hard hat, engineering aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdzP9q_ujqha6yBoYDSdyUEsWmD3LfEzP_LWqw1kVd4Og1-x0oL4GW6paVC7d6O6CimNc9kJoXPNz3HlExiy0L6F0HefdlqqwfeUQHO6U_SNHpKzvbMIyVPiGOVeAzMhm2YaKYHjTAEaxrihL4ZklZIlhTi93HcFOo8Z5ux7aNIKVz2khIOc1h9yrUnkxFm4pjoOflZ-tamhWM_3zznyR5SOPG6BQcLvOQ7xKPWzIw30VnadS8ciRXuEpdN7UoU2hLXu55ZzMcPqC1"></div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 overflow-hidden"><img class="w-full h-full object-cover" data-alt="Technical support specialist headshot, industrial safety gear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxHHAYIPZIjM-hunelyY7JyDpK972IFZSOpRguQ4qZzrMreGKM6Hc66du9glqitkFao-kLBWkjvydUMsjbpbXB75aJJ2Sk9e4Vig3HikPDK5q-Hw4pEuHUzJKcSMcP6boOfyOY7_EDodFRXV2EyOoi8DYe93kElFhC45AfDfvM1O8_y9GqYXY31fAVwQmlYPN05WYP0661A5gVCe6KKe6dD_ol4VkvJ0-Resby8Jr3btCx88Q7j0DpuRdSGO4YJszpKCQ4z5D6DL0h"></div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 overflow-hidden"><img class="w-full h-full object-cover" data-alt="Logistics and maintenance manager headshot, corporate uniform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADjSdiaApyAaNiNwN3fzqikAEnGSsc-ilvRTSWIH7vCEbsqoQV_lNvnefiefx2A7WwxbhRTsuLBOqebL3NC5CrbhogpuZ79jCt_toA5mKT5UeMkrd1qVcnfhmkjnhjENU-qO6vL3YciQGy8p1SB6qdaqacw4gw_yBNnll1nC12C0uMi5tBs2qVsDuE2kjZNuU-tms_096eoNhq8G6ooK-I4jUEwj5q80aAWXVeVOHitu5aYLXHy-K1joe8jzPUGA8Iq56tgJwpVu26"></div>
 <div class="w-6 h-6 rounded-full border-2 border-white bg-slate-300 flex items-center justify-center text-[8px] font-bold">+9</div>
 </div>
 </div>
@@ -252,10 +222,7 @@
 <td class="px-lg py-md">
 <span class="text-body-sm text-on-tertiary-container italic">Functional</span>
 </td>
-<td class="px-lg py-md text-right">
-<button class="material-symbols-outlined text-primary hover:bg-surface-container-highest p-1 rounded transition-colors">check_circle</button>
-<button class="material-symbols-outlined text-outline hover:bg-error-container/20 p-1 rounded transition-colors ml-xs">cancel</button>
-</td>
+<td class="px-lg py-md text-right"><div class="flex justify-end gap-xs"><button title="Approve" class="material-symbols-outlined text-emerald-600 hover:bg-emerald-500/10 p-1 rounded transition-colors">check_circle</button><button title="Reject" class="material-symbols-outlined text-error hover:bg-error/10 p-1 rounded transition-colors">close</button><button title="Assign" class="material-symbols-outlined text-primary hover:bg-primary/10 p-1 rounded transition-colors">person_add</button><button title="Start" class="material-symbols-outlined text-amber-600 hover:bg-amber-500/10 p-1 rounded transition-colors">play_circle</button><button title="Resolve" class="material-symbols-outlined text-emerald-600 hover:bg-emerald-500/10 p-1 rounded transition-colors">task_alt</button></div></td>
 </tr>
 <!-- Row 2: In Progress -->
 <tr class="bg-surface-container-low/10">
@@ -275,9 +242,7 @@
 <span class="text-body-sm">Under Maintenance</span>
 </div>
 </td>
-<td class="px-lg py-md text-right">
-<button class="material-symbols-outlined text-primary hover:bg-surface-container-highest p-1 rounded transition-colors">visibility</button>
-</td>
+<td class="px-lg py-md text-right"><div class="flex justify-end gap-xs"><button title="Approve" class="material-symbols-outlined text-emerald-600 hover:bg-emerald-500/10 p-1 rounded transition-colors">check_circle</button><button title="Reject" class="material-symbols-outlined text-error hover:bg-error/10 p-1 rounded transition-colors">close</button><button title="Assign" class="material-symbols-outlined text-primary hover:bg-primary/10 p-1 rounded transition-colors">person_add</button><button title="Start" class="material-symbols-outlined text-amber-600 hover:bg-amber-500/10 p-1 rounded transition-colors">play_circle</button><button title="Resolve" class="material-symbols-outlined text-emerald-600 hover:bg-emerald-500/10 p-1 rounded transition-colors">task_alt</button></div></td>
 </tr>
 <!-- Row 3: Approved -->
 <tr class="hover:bg-surface-container-lowest transition-colors">
@@ -297,9 +262,7 @@
 <span class="text-body-sm">Under Maintenance</span>
 </div>
 </td>
-<td class="px-lg py-md text-right">
-<button class="material-symbols-outlined text-primary hover:bg-surface-container-highest p-1 rounded transition-colors">person_add</button>
-</td>
+<td class="px-lg py-md text-right"><div class="flex justify-end gap-xs"><button title="Approve" class="material-symbols-outlined text-emerald-600 hover:bg-emerald-500/10 p-1 rounded transition-colors">check_circle</button><button title="Reject" class="material-symbols-outlined text-error hover:bg-error/10 p-1 rounded transition-colors">close</button><button title="Assign" class="material-symbols-outlined text-primary hover:bg-primary/10 p-1 rounded transition-colors">person_add</button><button title="Start" class="material-symbols-outlined text-amber-600 hover:bg-amber-500/10 p-1 rounded transition-colors">play_circle</button><button title="Resolve" class="material-symbols-outlined text-emerald-600 hover:bg-emerald-500/10 p-1 rounded transition-colors">task_alt</button></div></td>
 </tr>
 <!-- Row 4: Resolved -->
 <tr class="hover:bg-surface-container-lowest transition-colors">
@@ -317,9 +280,7 @@
 <td class="px-lg py-md">
 <span class="text-body-sm text-emerald-600 font-bold uppercase tracking-tighter">Available</span>
 </td>
-<td class="px-lg py-md text-right">
-<button class="material-symbols-outlined text-outline hover:bg-surface-container-highest p-1 rounded transition-colors">history</button>
-</td>
+<td class="px-lg py-md text-right"><div class="flex justify-end gap-xs"><button title="Approve" class="material-symbols-outlined text-emerald-600 hover:bg-emerald-500/10 p-1 rounded transition-colors">check_circle</button><button title="Reject" class="material-symbols-outlined text-error hover:bg-error/10 p-1 rounded transition-colors">close</button><button title="Assign" class="material-symbols-outlined text-primary hover:bg-primary/10 p-1 rounded transition-colors">person_add</button><button title="Start" class="material-symbols-outlined text-amber-600 hover:bg-amber-500/10 p-1 rounded transition-colors">play_circle</button><button title="Resolve" class="material-symbols-outlined text-emerald-600 hover:bg-emerald-500/10 p-1 rounded transition-colors">task_alt</button></div></td>
 </tr>
 </tbody>
 </table>
@@ -452,4 +413,8 @@
             toggleModal('requestModal');
         });
     </script>
+
+
+
+
 </body></html>
